@@ -2,14 +2,14 @@
 <html lang="pt-BR"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#05060f">
-<title>Hub Borion · Constellation System</title>
-<meta name="description" content="Hub de acesso aos aplicativos do ecossistema Borion.">
+<title>Constelação · Borion System</title>
+<meta name="description" content="Constelação é o hub instalável do ecossistema Borion, com acesso integrado aos aplicativos.">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Hub Borion">
+<meta name="apple-mobile-web-app-title" content="Constelação">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon-192.png">
+<link rel="icon" href="favicon-32.png" sizes="32x32"><link rel="icon" href="favicon.ico">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -80,21 +80,21 @@ body{background:
 .hint{position:fixed;left:0;right:0;bottom:max(22px,env(safe-area-inset-bottom));z-index:4;text-align:center;font-size:10.5px;letter-spacing:.04em;color:rgba(242,239,230,.24);font-weight:300;opacity:0;animation:fadeIn .8s 1.25s forwards}
 .install-hub{position:fixed;z-index:8;top:max(16px,env(safe-area-inset-top));right:max(16px,env(safe-area-inset-right));display:none;align-items:center;gap:7px;min-height:38px;padding:8px 12px;border:1px solid rgba(201,164,92,.22);border-radius:999px;background:rgba(8,10,18,.82);color:rgba(232,201,138,.86);font:500 11px/1 Manrope,system-ui,sans-serif;letter-spacing:.04em;box-shadow:0 10px 26px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.07);cursor:pointer;transition:transform .2s ease,color .2s,border-color .2s}.install-hub.show{display:inline-flex}.install-hub:hover,.install-hub:focus-visible{color:#fff;border-color:rgba(232,201,138,.5);transform:translateY(-1px);outline:none}.install-hub svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .meteor{position:fixed;z-index:2;width:clamp(90px,14vw,170px);height:1px;pointer-events:none;opacity:0;background:linear-gradient(90deg,transparent,rgba(232,201,138,.24),rgba(255,255,255,.9));box-shadow:8px 0 7px rgba(232,201,138,.38);transform-origin:100% 50%;will-change:transform,opacity}
-@media(max-width:400px){.deck{gap:9px}.nm{font-size:10px}}@media(max-width:420px){.install-hub{top:max(11px,env(safe-area-inset-top));right:max(11px,env(safe-area-inset-right));padding:8px 10px}.install-hub span{display:none}}
+@media(max-width:400px){.deck{gap:9px}.nm{font-size:10px}}@media(max-width:420px){.install-hub{top:max(11px,env(safe-area-inset-top));right:max(11px,env(safe-area-inset-right));padding:8px 10px;font-size:10px;gap:6px}.install-hub span{display:inline}}
 @media(hover:none),(pointer:coarse){.card::after{display:none}.card:hover{--ty:0}.card:active{transform:translateY(-6px) scale(.985)}.card:hover .moon{animation:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.head h1,.head p,.hint,.slot{opacity:1}.head .rule{width:min(62vw,300px)}.meteor{display:none}}
 </style></head>
 <body>
 
-<button class="install-hub" id="install-hub" type="button" aria-label="Instalar Hub Borion" title="Instalar Hub Borion"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="m7.5 10.5 4.5 4.5 4.5-4.5"/><path d="M5 20h14"/></svg><span>INSTALAR</span></button>
+<button class="install-hub" id="install-hub" type="button" aria-label="Baixar o aplicativo Constelação" title="Baixar o aplicativo Constelação"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="m7.5 10.5 4.5 4.5 4.5-4.5"/><path d="M5 20h14"/></svg><span>BAIXAR APP</span></button>
 <canvas id="bg"></canvas>
 <div class="aur" id="aur"></div>
 
 <div class="wrap" id="wrap">
   <div class="head">
-    <h1>Borion</h1>
+    <h1>Constelação</h1>
     <div class="rule"></div>
-    <p>CONSTELLATION SYSTEM</p>
+    <p>BORION SYSTEM</p>
   </div>
 
   <div class="deck" id="deck">

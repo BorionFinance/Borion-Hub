@@ -1,7 +1,7 @@
 {
-  "name": "Hub Borion",
-  "short_name": "Hub Borion",
-  "description": "Acesso leve e integrado ao ecossistema Borion.",
+  "name": "Constelação",
+  "short_name": "Constelação",
+  "description": "Hub instalável do ecossistema Borion com acesso ao Borion Finance, Marco Iris Tecnologia e Amanda Estética.",
   "start_url": "./",
   "scope": "./",
   "id": "./",

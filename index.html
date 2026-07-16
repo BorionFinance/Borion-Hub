@@ -169,6 +169,7 @@ const FINE=matchMedia('(hover:hover) and (pointer:fine)').matches;
 const SND_KEY='borion-sound-muted';
 let soundMuted=localStorage.getItem(SND_KEY)==='1';
 let actx=null,master=null,verb=null;
+let bootQueued=false;
 
 function buildVerb(dur,decay){
   const rate=actx.sampleRate,len=Math.floor(rate*dur),buf=actx.createBuffer(2,len,rate);
@@ -260,12 +261,44 @@ function setMuted(v){
   soundBtn?.classList.toggle('muted',v);
   soundBtn?.setAttribute('aria-label',v?'Ativar som':'Desativar som');
 }
-soundBtn?.addEventListener('click',()=>setMuted(!soundMuted));
+
+/*
+  Tenta iniciar o som automaticamente assim que o app abre.
+  Se o navegador suspender o AudioContext pela política de autoplay,
+  as notas ficam preparadas e começam no primeiro desbloqueio permitido.
+*/
+function queueBootChime(){
+  if(soundMuted||bootQueued||!ensureAudio())return;
+  bootQueued=true;
+  bootChime();
+  if(actx.state==='suspended')actx.resume().catch(()=>{});
+}
+function tryAutoBoot(){
+  if(soundMuted||bootQueued)return;
+  queueBootChime();
+}
+
+soundBtn?.addEventListener('click',()=>{
+  const next=!soundMuted;
+  setMuted(next);
+  if(!next)queueBootChime();
+});
+
 const unlockAudio=()=>{
-  const first=!actx;
   if(!ensureAudio())return;
-  if(first&&!soundMuted)bootChime();
+  actx.resume().catch(()=>{});
+  if(!bootQueued&&!soundMuted)queueBootChime();
 };
+
+/* Tentativa automática no carregamento normal e ao abrir o PWA. */
+if(document.readyState==='loading'){
+  addEventListener('DOMContentLoaded',()=>setTimeout(tryAutoBoot,120),{once:true});
+}else{
+  setTimeout(tryAutoBoot,120);
+}
+addEventListener('pageshow',()=>setTimeout(tryAutoBoot,120),{once:true});
+
+/* Contingência exigida por Chrome, Safari e Firefox quando bloqueiam autoplay. */
 addEventListener('pointerdown',unlockAudio,{once:true,passive:true});
 addEventListener('keydown',unlockAudio,{once:true});
 

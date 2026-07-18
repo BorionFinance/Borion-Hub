@@ -16,11 +16,14 @@
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Manrope:wght@200;300;400;500&display=swap" rel="stylesheet">
 <style>
 /* ============================================================
-   HUB BORION · CONSTELLATION SYSTEM — v1.1.0 ULTRA LIGHT
-   Visual preservado com renderização sob demanda:
-   - céu desenhado uma única vez;
-   - sem blur gigante, backdrop-filter ou animação contínua;
-   - movimentos somente na entrada, interação e meteoro raro.
+   HUB BORION · CONSTELLATION SYSTEM — v1.5.0
+   Base ultra-light v1.1.0 preservada (céu desenhado uma única vez,
+   sem blur gigante/backdrop-filter, sem loop contínuo) +:
+   - transição de entrada (warp) mais suave/angelical, sem cor sólida;
+   - estrelas cintilantes discretas (CSS/compositor);
+   - constelações raras (Órion, Cruzeiro do Sul, Áries, Peixes);
+   - ícones sem "card" retangular, sensação de continuidade;
+   - correção do bug de bfcache ao voltar (tela travada na cor).
    ============================================================ */
 :root{
   --gold:#c9a45c;--glow:#e8c98a;--blue:#2f7dff;--orange:#ff7a45;
@@ -58,17 +61,11 @@ body{background:
 .card--hero{width:calc(var(--card-w)*1.48);--orbSize:clamp(78px,17vmin,118px)}
 .card--minor{width:calc(var(--card-w)*.8);--orbSize:clamp(50px,10.5vmin,74px)}
 .card--hero .nm{font-size:12.5px}.card--minor .nm{font-size:10.5px}
-.card{position:relative;width:var(--card-w);aspect-ratio:3/4.05;border:0;border-radius:24px;padding:0;overflow:hidden;cursor:pointer;color:inherit;background:
-  radial-gradient(circle at 50% 34%,color-mix(in srgb,var(--ac) 9%,transparent),transparent 60%),
-  linear-gradient(150deg,rgba(255,255,255,.072),rgba(255,255,255,.012) 52%,rgba(255,255,255,.025));
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.13),inset 0 -1px 0 rgba(255,255,255,.025),0 18px 46px -22px rgba(0,0,0,.9);
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:15px;transform:translate3d(0,var(--ty,0),0);transition:transform .42s var(--ease),box-shadow .36s ease,background .36s ease;contain:layout paint style}
-.card::before{content:"";position:absolute;z-index:4;pointer-events:none;top:0;left:10%;right:10%;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.31),transparent);opacity:.78}
-.card::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;border-radius:inherit;background:radial-gradient(circle 120px at var(--mx,50%) var(--my,15%),rgba(255,255,255,.13),rgba(255,255,255,.025) 45%,transparent 70%);opacity:0;transition:opacity .25s ease}
-.card:hover,.card:focus-visible{--ty:-13px;background:radial-gradient(circle at 50% 34%,color-mix(in srgb,var(--ac) 14%,transparent),transparent 62%),linear-gradient(150deg,rgba(255,255,255,.095),rgba(255,255,255,.018) 54%,rgba(255,255,255,.035));box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 28px 55px -25px rgba(0,0,0,.95),0 0 30px -12px var(--ac)}
-.card:hover::after,.card:focus-visible::after{opacity:1}.card:focus-visible{outline:2px solid rgba(255,255,255,.65);outline-offset:4px}
-.slot::after{content:"";position:absolute;z-index:-1;left:14%;right:14%;bottom:-18px;height:18px;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.52),transparent 72%);opacity:.62;transform:scale(1);transition:opacity .4s ease,transform .4s var(--ease);pointer-events:none}
-.slot:hover::after,.slot:focus-within::after{opacity:.34;transform:scale(1.2) translateY(6px)}
+.card{position:relative;width:var(--card-w);aspect-ratio:3/4.05;border:0;border-radius:24px;padding:0;overflow:visible;cursor:pointer;color:inherit;background:none;box-shadow:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:15px;transform:translate3d(0,var(--ty,0),0);transition:transform .42s var(--ease);contain:layout style}
+.card:hover,.card:focus-visible{--ty:-13px}
+.card:focus-visible{outline:2px solid rgba(255,255,255,.55);outline-offset:6px;border-radius:16px}
+.slot::after{content:"";position:absolute;z-index:-1;left:20%;right:20%;bottom:-14px;height:14px;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.34),transparent 72%);opacity:.4;transform:scale(1);transition:opacity .4s ease,transform .4s var(--ease);pointer-events:none}
+.slot:hover::after,.slot:focus-within::after{opacity:.22;transform:scale(1.16) translateY(5px)}
 .glow{position:absolute;inset:0;z-index:0;border-radius:inherit;pointer-events:none;background:radial-gradient(circle at 50% 38%,var(--ac),transparent 64%);opacity:.045;transition:opacity .35s ease}.card:hover .glow,.card:focus-visible .glow{opacity:.12}
 .orbWrap{position:relative;z-index:3}.orb{position:relative;width:var(--orbSize);height:var(--orbSize);display:grid;place-items:center;transition:transform .4s var(--ease)}.card:hover .orb,.card:focus-visible .orb{transform:translateY(-3px) scale(1.055)}
 .orb .mark{max-width:86%;max-height:86%;width:auto;height:auto;object-fit:contain;pointer-events:none;user-select:none}.o-amanda .mark{max-width:128%;max-height:62%}
@@ -77,7 +74,7 @@ body{background:
 .nm{position:relative;z-index:3;font-size:11px;letter-spacing:.05em;color:rgba(242,239,230,.78);font-weight:400;text-align:center;padding:0 10px;line-height:1.45}.go{position:absolute;bottom:13px;z-index:3;font-size:8.5px;letter-spacing:.24em;font-weight:500;color:rgba(242,239,230,.25);transition:color .3s ease,letter-spacing .35s var(--ease)}.card:hover .go,.card:focus-visible .go{color:var(--ac);letter-spacing:.31em}
 .deck.leaving .slot{transition:transform .6s cubic-bezier(.62,0,.86,0),opacity .4s;pointer-events:none}.slot.away{opacity:0;transform:scale(.88)}.slot.picked{transform:scale(1.055);z-index:7}.wrap.leaving .head{transition:opacity .35s;opacity:0}
 .card.zoomFade{box-shadow:none}.card.zoomFade .orbWrap,.card.zoomFade .nm,.card.zoomFade .go,.card.zoomFade .glow,.card.zoomFade::before{transition:opacity .22s ease;opacity:0}
-#warp{position:fixed;z-index:9;pointer-events:none;left:var(--wx,50%);top:var(--wy,50%);width:var(--wsize,120vmax);height:var(--wsize,120vmax);border-radius:50%;background:var(--wc,#e8c98a);opacity:0;transform:translate(-50%,-50%) scale(0);transition:transform .45s var(--ease),opacity .15s ease;will-change:transform,opacity}#warp.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+#warp{position:fixed;z-index:9;pointer-events:none;left:var(--wx,50%);top:var(--wy,50%);width:var(--wsize,120vmax);height:var(--wsize,120vmax);border-radius:50%;background:radial-gradient(circle at 50% 50%,color-mix(in srgb,var(--wc,#e8c98a) 82%,#fff 18%) 0%,color-mix(in srgb,var(--wc,#e8c98a) 44%,transparent) 46%,transparent 74%);opacity:0;transform:translate(-50%,-50%) scale(0);transition:transform .55s var(--ease),opacity .5s ease;mix-blend-mode:screen;will-change:transform,opacity}#warp.on{opacity:.58;transform:translate(-50%,-50%) scale(1)}
 .hint{position:fixed;left:0;right:0;bottom:max(22px,env(safe-area-inset-bottom));z-index:4;text-align:center;font-size:10.5px;letter-spacing:.04em;color:rgba(242,239,230,.24);font-weight:300;opacity:0;animation:fadeIn .8s 1.25s forwards}
 .install-hub{position:fixed;z-index:8;top:max(16px,env(safe-area-inset-top));right:max(16px,env(safe-area-inset-right));display:none;align-items:center;gap:7px;min-height:38px;padding:8px 12px;border:1px solid rgba(201,164,92,.22);border-radius:999px;background:rgba(8,10,18,.82);color:rgba(232,201,138,.86);font:500 11px/1 Manrope,system-ui,sans-serif;letter-spacing:.04em;box-shadow:0 10px 26px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.07);cursor:pointer;transition:transform .2s ease,color .2s,border-color .2s}.install-hub.show{display:inline-flex}.install-hub:hover,.install-hub:focus-visible{color:#fff;border-color:rgba(232,201,138,.5);transform:translateY(-1px);outline:none}.install-hub svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .sound-toggle{position:fixed;z-index:8;top:max(16px,env(safe-area-inset-top));left:max(16px,env(safe-area-inset-left));display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border:1px solid rgba(201,164,92,.22);border-radius:999px;background:rgba(8,10,18,.82);color:rgba(232,201,138,.86);box-shadow:0 10px 26px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.07);cursor:pointer;transition:transform .2s ease,color .2s,border-color .2s;opacity:0;animation:fadeIn .8s 1.25s forwards}
@@ -89,9 +86,16 @@ body{background:
 .sound-toggle.muted .mute-x{opacity:1}
 @media(max-width:420px){.sound-toggle{top:max(11px,env(safe-area-inset-top));left:max(11px,env(safe-area-inset-left));width:34px;height:34px}.sound-toggle svg{width:14px;height:14px}}
 .meteor{position:fixed;z-index:2;width:clamp(90px,14vw,170px);height:1px;pointer-events:none;opacity:0;background:linear-gradient(90deg,transparent,rgba(232,201,138,.24),rgba(255,255,255,.9));box-shadow:8px 0 7px rgba(232,201,138,.38);transform-origin:100% 50%;will-change:transform,opacity}
+#twinkles{position:fixed;inset:0;z-index:1;pointer-events:none;contain:layout style}
+.tw{position:absolute;border-radius:50%;background:#fff;opacity:.14;animation:twinkle ease-in-out infinite;will-change:opacity}
+@keyframes twinkle{0%,100%{opacity:.12}50%{opacity:.8}}
+.constel{position:fixed;z-index:1;pointer-events:none;opacity:0;overflow:visible;transition:opacity 1.8s ease}
+.constel.show{opacity:1}
+.constel .ln{stroke:rgba(232,201,138,.36);stroke-width:.4;vector-effect:non-scaling-stroke;fill:none}
+.constel .pt{fill:rgba(242,239,230,.92);filter:drop-shadow(0 0 2px rgba(232,201,138,.85))}
 @media(max-width:400px){.deck{gap:9px}.nm{font-size:10px}}@media(max-width:420px){.install-hub{top:max(11px,env(safe-area-inset-top));right:max(11px,env(safe-area-inset-right));padding:8px 10px;font-size:10px;gap:6px}.install-hub span{display:inline}}
 @media(hover:none),(pointer:coarse){.card::after{display:none}.card:hover{--ty:0}.card:active{transform:translateY(-6px) scale(.985)}.card:hover .moon{animation:none}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.head h1,.head p,.hint,.slot{opacity:1}.head .rule{width:min(62vw,300px)}.meteor{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.head h1,.head p,.hint,.slot{opacity:1}.head .rule{width:min(62vw,300px)}.meteor{display:none}.tw,.constel{display:none}}
 </style></head>
 <body>
 
@@ -105,6 +109,7 @@ body{background:
   </svg>
 </button>
 <canvas id="bg"></canvas>
+<div id="twinkles" aria-hidden="true"></div>
 <div class="aur" id="aur"></div>
 
 <div class="wrap" id="wrap">
@@ -321,8 +326,31 @@ function paintSky(){
   }
   ctx.globalAlpha=1;
 }
-addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(paintSky,140)},{passive:true});
+/* Estrelas cintilantes: geradas uma vez, animam via CSS/compositor — sem loop de JS. */
+const twinkleBox=document.getElementById('twinkles');
+function paintTwinkles(){
+  if(!twinkleBox)return;
+  twinkleBox.textContent='';
+  if(RM)return;
+  const w=innerWidth,h=innerHeight;
+  const n=Math.max(9,Math.min(20,Math.round(w*h/78000)));
+  const frag=document.createDocumentFragment();
+  for(let i=0;i<n;i++){
+    const s=document.createElement('i');
+    s.className='tw';
+    const size=(1+Math.random()*1.3).toFixed(2);
+    s.style.left=(Math.random()*100).toFixed(2)+'%';
+    s.style.top=(Math.random()*100).toFixed(2)+'%';
+    s.style.width=size+'px';s.style.height=size+'px';
+    s.style.animationDuration=(2.8+Math.random()*3.2).toFixed(2)+'s';
+    s.style.animationDelay=(-Math.random()*6).toFixed(2)+'s';
+    frag.appendChild(s);
+  }
+  twinkleBox.appendChild(frag);
+}
+addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{paintSky();paintTwinkles()},140)},{passive:true});
 paintSky();
+paintTwinkles();
 
 /* Meteoro raro via compositor; nenhum loop de canvas ou JavaScript. */
 let meteorTimer=0;
@@ -344,6 +372,56 @@ function launchMeteor(){
 document.addEventListener('visibilitychange',()=>{if(document.hidden)clearTimeout(meteorTimer);else scheduleMeteor()});
 scheduleMeteor();
 
+/* Constelações raras: aparecem, ficam alguns segundos e desaparecem — sem loop de desenho contínuo. */
+const CONSTEL_SVGNS='http://www.w3.org/2000/svg';
+const CONSTELLATIONS=[
+  {stars:[[28,15],[72,12],[42,45],[50,48],[58,51],[32,85],[68,82]],lines:[[0,2],[1,4],[2,3],[3,4],[2,5],[4,6]]}, /* Órion (estilizado) */
+  {stars:[[50,8],[50,96],[14,44],[82,56]],lines:[[0,1],[2,3]]}, /* Cruzeiro do Sul (estilizado) */
+  {stars:[[14,55],[44,35],[62,27],[86,19]],lines:[[0,1],[1,2],[2,3]]}, /* Áries (estilizado) */
+  {stars:[[8,20],[24,35],[35,50],[50,60],[65,50],[78,29],[92,14]],lines:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6]]} /* Peixes (estilizado) */
+];
+let constelTimer=0;
+function showConstellation(){
+  if(document.hidden)return;
+  const c=CONSTELLATIONS[Math.floor(Math.random()*CONSTELLATIONS.length)];
+  const size=Math.min(innerWidth,innerHeight)*(.34+Math.random()*.16);
+  const left=8+Math.random()*Math.max(8,innerWidth-size-16);
+  const top=8+Math.random()*Math.max(8,innerHeight*.6-size);
+  const svg=document.createElementNS(CONSTEL_SVGNS,'svg');
+  svg.setAttribute('viewBox','0 0 100 100');
+  svg.classList.add('constel');
+  svg.style.left=left+'px';svg.style.top=top+'px';svg.style.width=size+'px';svg.style.height=size+'px';
+  if(Math.random()<.5)svg.style.transform='scaleX(-1)';
+  c.lines.forEach(([a,b])=>{
+    const p1=c.stars[a],p2=c.stars[b];
+    const line=document.createElementNS(CONSTEL_SVGNS,'line');
+    line.setAttribute('class','ln');
+    line.setAttribute('x1',p1[0]);line.setAttribute('y1',p1[1]);
+    line.setAttribute('x2',p2[0]);line.setAttribute('y2',p2[1]);
+    svg.appendChild(line);
+  });
+  c.stars.forEach(p=>{
+    const circle=document.createElementNS(CONSTEL_SVGNS,'circle');
+    circle.setAttribute('class','pt');
+    circle.setAttribute('cx',p[0]);circle.setAttribute('cy',p[1]);circle.setAttribute('r','1.7');
+    svg.appendChild(circle);
+  });
+  document.body.appendChild(svg);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>svg.classList.add('show')));
+  const hold=7000+Math.random()*3500;
+  setTimeout(()=>{
+    svg.classList.remove('show');
+    setTimeout(()=>svg.remove(),1900);
+  },hold);
+}
+function scheduleConstellation(){
+  clearTimeout(constelTimer);
+  if(RM)return;
+  constelTimer=setTimeout(()=>{if(!document.hidden)showConstellation();scheduleConstellation()},24000+Math.random()*22000);
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)clearTimeout(constelTimer);else scheduleConstellation()});
+scheduleConstellation();
+
 const deck=document.getElementById('deck');
 (function reveal(){
   const hero=deck.querySelector('.slot--hero'),minors=[...deck.querySelectorAll('.slot--minor')];
@@ -361,8 +439,6 @@ const deck=document.getElementById('deck');
 /* Reflexo acompanha o cursor apenas em computadores com mouse. */
 if(FINE&&!RM){
   document.querySelectorAll('.card').forEach(card=>{
-    let raf=0,mx=50,my=15;
-    card.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect();mx=(e.clientX-r.left)/r.width*100;my=(e.clientY-r.top)/r.height*100;if(!raf)raf=requestAnimationFrame(()=>{raf=0;card.style.setProperty('--mx',mx.toFixed(1)+'%');card.style.setProperty('--my',my.toFixed(1)+'%')})},{passive:true});
     card.addEventListener('pointerenter',()=>{
       const note=parseFloat(card.dataset.note)||740;
       chime(note,panFor(card),card.classList.contains('card--hero')?.05:.036,1.15);
@@ -417,6 +493,24 @@ document.querySelectorAll('[data-url]').forEach(el=>el.addEventListener('click',
     }
   },RM?0:860);
 }));
+
+/* Corrige o retorno pelo histórico (voltar do navegador): sem isso, o hub
+   ficava preso na cor de transição ao voltar de um dos apps do ecossistema,
+   porque o navegador restaura a página do cache (bfcache) exatamente como
+   ficou no meio da animação de saída, sem reexecutar o script do zero. */
+function resetHubState(){
+  busy=false;
+  warp.classList.remove('on');
+  deck.classList.remove('leaving');
+  wrap.classList.remove('leaving');
+  document.querySelectorAll('.slot').forEach(s=>s.classList.remove('picked','away'));
+  document.querySelectorAll('.card.zoomFade').forEach(el=>{
+    el.classList.remove('zoomFade');
+    el.style.transition='';
+    el.style.transform='';
+  });
+}
+addEventListener('pageshow',resetHubState);
 
 /* Instalação PWA. */
 let installPrompt=null;const installButton=document.getElementById('install-hub');

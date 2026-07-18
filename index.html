@@ -16,18 +16,18 @@
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Manrope:wght@200;300;400;500&display=swap" rel="stylesheet">
 <style>
 /* ============================================================
-   HUB BORION · CONSTELLATION SYSTEM — v1.5.1
+   HUB BORION · CONSTELLATION SYSTEM — v1.5.2
    Base ultra-light v1.1.0 preservada (céu desenhado uma única vez,
    sem blur gigante/backdrop-filter, sem loop contínuo) +:
-   - transição de entrada (warp) suave/angelical E que realmente
-     cobre a tela (v1.5.0 tinha mix-blend-mode:screen, deixando o
-     ícone claro/branco aparecer por baixo em vez de sumir);
-   - o ícone do app clicado agora some de forma confiável ao entrar;
-   - ao voltar pelo histórico, zoom reverso suave (ícone encolhe de
-     volta ao tamanho normal) em vez de ficar gigante/travado;
-   - estrelas cintilantes discretas (CSS/compositor);
+   - transição de entrada (warp) suave e radiante, inspirada na
+     referência angelical (halo dourado que se dilui), agora possível
+     em opacidade baixa porque o ícone já some sozinho (não depende
+     mais do warp para escondê-lo);
+   - estrelas cintilantes e pontos de constelação com brilho quente
+     (creme/dourado), mais próximos da paleta da referência;
    - constelações raras (Órion, Cruzeiro do Sul, Áries, Peixes);
-   - ícones sem "card" retangular, sensação de continuidade.
+   - ícones sem "card" retangular, sensação de continuidade;
+   - zoom reverso suave ao voltar pelo histórico.
    ============================================================ */
 :root{
   --gold:#c9a45c;--glow:#e8c98a;--blue:#2f7dff;--orange:#ff7a45;
@@ -78,7 +78,7 @@ body{background:
 .nm{position:relative;z-index:3;font-size:11px;letter-spacing:.05em;color:rgba(242,239,230,.78);font-weight:400;text-align:center;padding:0 10px;line-height:1.45}.go{position:absolute;bottom:13px;z-index:3;font-size:8.5px;letter-spacing:.24em;font-weight:500;color:rgba(242,239,230,.25);transition:color .3s ease,letter-spacing .35s var(--ease)}.card:hover .go,.card:focus-visible .go{color:var(--ac);letter-spacing:.31em}
 .deck.leaving .slot{transition:transform .6s cubic-bezier(.62,0,.86,0),opacity .4s;pointer-events:none}.slot.away{opacity:0;transform:scale(.88)}.slot.picked{transform:scale(1.055);z-index:7}.wrap.leaving .head{transition:opacity .35s;opacity:0}
 .card.zoomFade{opacity:0;transition:opacity .28s ease}
-#warp{position:fixed;z-index:9;pointer-events:none;left:var(--wx,50%);top:var(--wy,50%);width:var(--wsize,120vmax);height:var(--wsize,120vmax);border-radius:50%;background:radial-gradient(circle at 50% 50%,color-mix(in srgb,var(--wc,#e8c98a) 94%,#fff 6%) 0%,color-mix(in srgb,var(--wc,#e8c98a) 90%,#fff 3%) 48%,color-mix(in srgb,var(--wc,#e8c98a) 66%,transparent) 74%,transparent 95%);opacity:0;transform:translate(-50%,-50%) scale(0);transition:transform .55s var(--ease),opacity .45s ease;will-change:transform,opacity}#warp.on{opacity:.97;transform:translate(-50%,-50%) scale(1)}
+#warp{position:fixed;z-index:9;pointer-events:none;left:var(--wx,50%);top:var(--wy,50%);width:var(--wsize,120vmax);height:var(--wsize,120vmax);border-radius:50%;background:radial-gradient(circle at 50% 50%,#fff 0%,color-mix(in srgb,var(--wc,#e8c98a) 82%,#fff 18%) 16%,color-mix(in srgb,var(--wc,#e8c98a) 72%,#fff 10%) 38%,color-mix(in srgb,var(--wc,#e8c98a) 44%,transparent) 62%,transparent 88%);opacity:0;transform:translate(-50%,-50%) scale(0);transition:transform .6s var(--ease),opacity .5s ease;will-change:transform,opacity}#warp.on{opacity:.68;transform:translate(-50%,-50%) scale(1)}
 .hint{position:fixed;left:0;right:0;bottom:max(22px,env(safe-area-inset-bottom));z-index:4;text-align:center;font-size:10.5px;letter-spacing:.04em;color:rgba(242,239,230,.24);font-weight:300;opacity:0;animation:fadeIn .8s 1.25s forwards}
 .install-hub{position:fixed;z-index:8;top:max(16px,env(safe-area-inset-top));right:max(16px,env(safe-area-inset-right));display:none;align-items:center;gap:7px;min-height:38px;padding:8px 12px;border:1px solid rgba(201,164,92,.22);border-radius:999px;background:rgba(8,10,18,.82);color:rgba(232,201,138,.86);font:500 11px/1 Manrope,system-ui,sans-serif;letter-spacing:.04em;box-shadow:0 10px 26px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.07);cursor:pointer;transition:transform .2s ease,color .2s,border-color .2s}.install-hub.show{display:inline-flex}.install-hub:hover,.install-hub:focus-visible{color:#fff;border-color:rgba(232,201,138,.5);transform:translateY(-1px);outline:none}.install-hub svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .sound-toggle{position:fixed;z-index:8;top:max(16px,env(safe-area-inset-top));left:max(16px,env(safe-area-inset-left));display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border:1px solid rgba(201,164,92,.22);border-radius:999px;background:rgba(8,10,18,.82);color:rgba(232,201,138,.86);box-shadow:0 10px 26px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.07);cursor:pointer;transition:transform .2s ease,color .2s,border-color .2s;opacity:0;animation:fadeIn .8s 1.25s forwards}
@@ -91,12 +91,12 @@ body{background:
 @media(max-width:420px){.sound-toggle{top:max(11px,env(safe-area-inset-top));left:max(11px,env(safe-area-inset-left));width:34px;height:34px}.sound-toggle svg{width:14px;height:14px}}
 .meteor{position:fixed;z-index:2;width:clamp(90px,14vw,170px);height:1px;pointer-events:none;opacity:0;background:linear-gradient(90deg,transparent,rgba(232,201,138,.24),rgba(255,255,255,.9));box-shadow:8px 0 7px rgba(232,201,138,.38);transform-origin:100% 50%;will-change:transform,opacity}
 #twinkles{position:fixed;inset:0;z-index:1;pointer-events:none;contain:layout style}
-.tw{position:absolute;border-radius:50%;background:#fff;opacity:.14;animation:twinkle ease-in-out infinite;will-change:opacity}
+.tw{position:absolute;border-radius:50%;background:#fdf6e8;box-shadow:0 0 4px 1px rgba(232,201,138,.45);opacity:.14;animation:twinkle ease-in-out infinite;will-change:opacity}
 @keyframes twinkle{0%,100%{opacity:.12}50%{opacity:.8}}
 .constel{position:fixed;z-index:1;pointer-events:none;opacity:0;overflow:visible;transition:opacity 1.8s ease}
 .constel.show{opacity:1}
 .constel .ln{stroke:rgba(232,201,138,.36);stroke-width:.4;vector-effect:non-scaling-stroke;fill:none}
-.constel .pt{fill:rgba(242,239,230,.92);filter:drop-shadow(0 0 2px rgba(232,201,138,.85))}
+.constel .pt{fill:#fdf6e8;filter:drop-shadow(0 0 3px rgba(232,201,138,.9))}
 @media(max-width:400px){.deck{gap:9px}.nm{font-size:10px}}@media(max-width:420px){.install-hub{top:max(11px,env(safe-area-inset-top));right:max(11px,env(safe-area-inset-right));padding:8px 10px;font-size:10px;gap:6px}.install-hub span{display:inline}}
 @media(hover:none),(pointer:coarse){.card::after{display:none}.card:hover{--ty:0}.card:active{transform:translateY(-6px) scale(.985)}.card:hover .moon{animation:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.head h1,.head p,.hint,.slot{opacity:1}.head .rule{width:min(62vw,300px)}.meteor{display:none}.tw,.constel{display:none}}

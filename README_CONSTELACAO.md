@@ -16,3 +16,10 @@ Aplicativo-hub instalável do ecossistema Borion.
 
 ## Nome do app
 O PWA foi configurado para ser instalado com o nome **Constelação**.
+
+
+## Aplicativos disponíveis
+- Marco Iris Tecnologia
+- Borion Finance
+- Amanda Estética
+- Keyron

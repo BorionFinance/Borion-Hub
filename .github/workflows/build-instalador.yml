@@ -20,11 +20,11 @@ jobs:
         run: cargo install tauri-cli --version ^2 --locked
 
       - name: Compilar o instalador
-        working-directory: desktop-prototype/native-tauri
+        working-directory: native-tauri
         run: cargo tauri build
 
       - name: Publicar o instalador gerado
         uses: actions/upload-artifact@v4
         with:
           name: BorionDesktop-Instalador-Windows
-          path: desktop-prototype/native-tauri/target/release/bundle/nsis/*.exe
+          path: native-tauri/target/release/bundle/nsis/*.exe

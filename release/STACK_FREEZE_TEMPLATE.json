@@ -1,0 +1,101 @@
+{
+  "templateVersion": 3,
+  "status": "frozen-from-official-sources",
+  "frozenAt": "2026-08-28",
+  "rule": "This is a dated reproducibility freeze, not a claim that these remain latest forever. Re-check advisories before each release build and preserve Cargo.lock/build provenance.",
+  "decision": {
+    "windowsTarget": "x86_64-pc-windows-msvc",
+    "tauriBuildVersion": "2.6.3",
+    "primaryInstaller": "NSIS currentUser",
+    "webview2": "Evergreen with presence/version check during install or update",
+    "sqliteLinkage": "rusqlite bundled for deterministic Windows packaging; effective bundled SQLite 3.53.2 while upstream latest reviewed was 3.53.4",
+    "updater": "HTTPS only, mandatory Tauri artifact signatures, passive install mode, rollback evidence required",
+    "codeSigning": "SHA-256 Authenticode with trusted timestamp; Azure Artifact Signing or equivalent hardware-backed key",
+    "tauriCliVersion": "2.11.4",
+    "tauriCliVersionPolicy": "Independent from tauri crate. Record an exact officially reviewed cargo-tauri version before the first Windows candidate build; never infer it from the tauri runtime crate version.",
+    "tauriCliReview": {
+      "sourceUrl": "https://github.com/tauri-apps/tauri/releases/tag/tauri-cli-v2.11.4",
+      "reviewedAt": "2026-08-28",
+      "independentFromRuntimeCrate": true
+    }
+  },
+  "components": [
+    {
+      "id": "rust",
+      "version": "1.98.0 stable",
+      "sourceUrl": "https://blog.rust-lang.org/releases/latest/",
+      "releaseDate": "2026-08-20",
+      "advisoriesReviewed": true,
+      "notes": "Use rustup stable pinned in build provenance. The 2026-08-20 Rust supply-chain notice was reviewed; forbid the named malicious crates and run cargo audit/locked build on the implemented dependency graph."
+    },
+    {
+      "id": "tauri",
+      "version": "2.11.5",
+      "sourceUrl": "https://v2.tauri.app/release/",
+      "releaseDate": "2026-07-01",
+      "advisoriesReviewed": true,
+      "notes": "Pin matching CLI/API packages through Cargo.lock/package lock; keep WebView filesystem authority disabled and capability scope minimal."
+    },
+    {
+      "id": "tauri-updater",
+      "version": "2.10.1",
+      "sourceUrl": "https://v2.tauri.app/release/",
+      "releaseDate": "2026-04-04",
+      "advisoriesReviewed": true,
+      "notes": "Updater signatures cannot be disabled. Require HTTPS endpoints, offline-safe failure, passive Windows mode and separately protected private signing key."
+    },
+    {
+      "id": "webview2-runtime-policy",
+      "version": "Evergreen stable policy",
+      "sourceUrl": "https://learn.microsoft.com/en-us/microsoft-edge/webview2/concepts/distribution",
+      "releaseDate": "2025-10-15",
+      "advisoriesReviewed": true,
+      "notes": "Do not pin a fixed runtime. Installer/update path checks presence and installs Evergreen if missing; test forward compatibility and feature detection."
+    },
+    {
+      "id": "sqlite",
+      "version": "3.53.4 upstream; 3.53.2 effective bundled baseline",
+      "sourceUrl": "https://sqlite.org/changes.html",
+      "releaseDate": "2026-07-24",
+      "advisoriesReviewed": true,
+      "notes": "The WAL-reset corruption fix landed in 3.53.0. Prefer the rusqlite bundled library for packaging reproducibility, then upgrade its bundled SQLite when a tested rusqlite release exposes 3.53.4 or later."
+    },
+    {
+      "id": "rusqlite",
+      "version": "0.40.2 with bundled feature",
+      "sourceUrl": "https://github.com/rusqlite/rusqlite/releases",
+      "releaseDate": "2026-08-08",
+      "advisoriesReviewed": true,
+      "notes": "Includes the 0.40.1 tainted SAVEPOINT-name SQL-injection fix and bundled SQLite 3.53.2; MSRV is 1.88.0, satisfied by Rust 1.98.0."
+    },
+    {
+      "id": "windows-installer",
+      "version": "tauri-bundler 2.9.4; NSIS 3 line; currentUser mode",
+      "sourceUrl": "https://v2.tauri.app/distribute/windows-installer/",
+      "releaseDate": "2026-06-28",
+      "advisoriesReviewed": true,
+      "notes": "Primary artifact is NSIS setup.exe built on Windows MSVC. MSI/WiX v3 is optional and must not replace the required clean-VM NSIS evidence."
+    },
+    {
+      "id": "windows-code-signing",
+      "version": "Authenticode SHA-256 + trusted timestamp; SignTool from Windows 11 SDK 10.0.26100.0 or later",
+      "sourceUrl": "https://v2.tauri.app/distribute/sign/windows/",
+      "releaseDate": "2026-07-08",
+      "advisoriesReviewed": true,
+      "notes": "Prefer Azure Artifact Signing or equivalent protected certificate workflow. Do not store PFX/private updater keys in the repository or package."
+    }
+  ],
+  "securityReview": {
+    "officialSourcesOnly": true,
+    "reviewedAt": "2026-08-28",
+    "knownActions": [
+      "Use Cargo.lock and package-manager lockfile",
+      "Run cargo audit on the implemented graph before every release",
+      "Reject the malicious crates named in the Rust 2026-08-20 supply-chain notice",
+      "Keep Tauri capabilities/commands narrow and CSP explicit",
+      "Keep WebView2 Evergreen servicing enabled",
+      "Require both Authenticode installer signing and Tauri updater artifact signatures"
+    ],
+    "implementationAuditStillRequired": true
+  }
+}

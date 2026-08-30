@@ -1,0 +1,34 @@
+{
+  "benchmarkVersion": 1,
+  "coreOpenMs": {
+    "max": 544.807,
+    "mean": 493.264,
+    "median": 481.152,
+    "min": 453.169
+  },
+  "designNote": "Startup performs canonical payload validation and count checks only; derived-index cryptographic fingerprinting remains in health/backup, outside first render.",
+  "fullHealthCheckMs": 2404.168,
+  "healthOk": true,
+  "loadAccountSnapshotMs": {
+    "max": 37.821,
+    "mean": 23.581,
+    "median": 26.175,
+    "min": 0.565
+  },
+  "openPlusSnapshotMs": {
+    "max": 570.982,
+    "mean": 516.845,
+    "median": 518.972,
+    "min": 473.691
+  },
+  "runs": 5,
+  "seedImportMs": 7688.734,
+  "snapshotTransactionCounts": [
+    50000,
+    50000,
+    50000,
+    50000,
+    50000
+  ],
+  "transactionCount": 50000
+}

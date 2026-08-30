@@ -1,0 +1,14 @@
+{
+  "checkpoint": "V140",
+  "ready": false,
+  "remainingBlockCount": 4,
+  "counters": {
+    "rustSourcePrepared": "46/46",
+    "compiledContractParity": "0/46",
+    "windowsAcceptance": "0/20",
+    "compressedRar": "0/2",
+    "realMigrationFinal": "0/2",
+    "compiledNegativeContract": "0/20"
+  },
+  "note": "V140: V135-V136 bind candidate/signed PE helpers and compiled smoke to the exact Python/Cargo identities; V137-V139 reject manifest/final-root/private-source link and hardlink aliases; V140 requires exact staged signing plus locked metadata and final guard rechecks. Release remains fail-closed until the four real Windows/RAR/migration blocks exist."
+}

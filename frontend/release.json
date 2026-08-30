@@ -1,0 +1,7 @@
+{
+  "version": "7.12.6",
+  "tag": "BORION FINANCE 7.12.6 — BOTAO DE RECUPERACAO DESTRAVADO",
+  "channel": "stable",
+  "notes": "Corrige urgência: o botão 'Apaguei a pasta antiga — criar uma pasta nova do zero' (e qualquer outro botão dentro de um modal de confirmação aberto sobre a tela de login) não fazia nada ao clicar. Causa: o modal de confirmação renderiza fora da .gate-card, então o guard de segurança do modo estrito não reconhecia o clique como parte da tela de login/recuperação e bloqueava silenciosamente. Agora qualquer clique dentro de um modal também é liberado sempre que uma tela de login/gate/boot estiver visível.",
+  "releaseId": "borion-7.12.6-modal-guard-fix"
+}

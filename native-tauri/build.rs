@@ -1,0 +1,56 @@
+const ACL_GATED_COMMANDS: &[&str] = &[
+    "desktop_load_account",
+    "desktop_health_check",
+    "desktop_audit_references",
+    "desktop_save_profile",
+    "desktop_save_profiles",
+    "desktop_save_config",
+    "desktop_create_profile",
+    "desktop_delete_profile",
+    "desktop_list_deleted_profiles",
+    "desktop_restore_deleted_profile",
+    "desktop_apply_compound",
+    "desktop_list_compound_operations",
+    "desktop_create_backup",
+    "desktop_account_create",
+    "desktop_account_update",
+    "desktop_account_delete",
+    "desktop_boleto_create",
+    "desktop_boleto_update",
+    "desktop_boleto_delete",
+    "desktop_card_create",
+    "desktop_card_update",
+    "desktop_card_delete",
+    "desktop_check_create",
+    "desktop_check_update",
+    "desktop_check_delete",
+    "desktop_fixed_expense_create",
+    "desktop_fixed_expense_update",
+    "desktop_fixed_expense_delete",
+    "desktop_goal_create",
+    "desktop_goal_update",
+    "desktop_goal_delete",
+    "desktop_reserve_box_create",
+    "desktop_reserve_box_update",
+    "desktop_reserve_box_delete",
+    "desktop_reserve_move_create",
+    "desktop_reserve_move_update",
+    "desktop_reserve_move_delete",
+    "desktop_subscription_create",
+    "desktop_subscription_update",
+    "desktop_subscription_delete",
+    "desktop_transaction_create",
+    "desktop_transaction_update",
+    "desktop_transaction_delete",
+    "desktop_transfer_create",
+    "desktop_transfer_update",
+    "desktop_transfer_delete"
+];
+
+fn main() {
+    tauri_build::try_build(
+        tauri_build::Attributes::new()
+            .app_manifest(tauri_build::AppManifest::new().commands(ACL_GATED_COMMANDS)),
+    )
+    .expect("failed to build Borion Tauri ACL manifest");
+}

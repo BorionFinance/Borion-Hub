@@ -1,0 +1,10 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+const html=fs.readFileSync(new URL('../frontend/index.html', import.meta.url),'utf8');
+const refs=[...html.matchAll(/<script[^>]+src="([^"]+)"/g)].map(m=>m[1].split('?')[0]);
+const pos=x=>refs.indexOf(x);
+assert.ok(pos('js/desktop/00-desktop-runtime.js')>=0);
+assert.ok(pos('js/desktop/00-desktop-runtime.js') < pos('js/core/01-storage-data-state.js'));
+assert.ok(pos('js/core/01-storage-data-state.js') < pos('js/desktop/01-desktop-storage-adapter.js'));
+assert.ok(pos('js/desktop/99-desktop-ui-overrides.js') < pos('js/boot/14-events-boot-pwa.js'));
+console.log('OK — Desktop script ordering is safe for storage-mode selection, adapter rebinding and boot overrides.');

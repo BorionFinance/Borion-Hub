@@ -1,0 +1,139 @@
+{
+  "resultsVersion": 3,
+  "matrixSha256": "e75cdbb1631d61efba371c4c5e6ac5a304ed55ff31251a436d67bee6cdfba3f3",
+  "candidateRunId": null,
+  "candidateBuildSha256": null,
+  "installerSha256": null,
+  "machineEvidenceSha256": null,
+  "candidateBuildEvidenceSha256": null,
+  "candidateBuildEvidencePath": null,
+  "machineEvidencePath": null,
+  "createdAtUtc": "2026-08-29T01:56:47.645753+00:00",
+  "tests": [
+    {
+      "id": "WIN-01",
+      "status": "pending",
+      "evidence": [],
+      "note": ""
+    },
+    {
+      "id": "WIN-02",
+      "status": "pending",
+      "evidence": [],
+      "note": ""
+    },
+    {
+      "id": "WIN-03",
+      "status": "pending",
+      "evidence": [],
+      "note": ""
+    },
+    {
+      "id": "WIN-04",
+      "status": "pending",
+      "evidence": [],
+      "note": ""
+    },
+    {
+      "id": "WIN-05",
+      "status": "pending",
+      "evidence": [],
+      "note": ""
+    },
+    {
+      "id": "WIN-06",
+      "status": "pending",
+      "evidence": [],
+      "note": ""
+    },
+    {
+      "id": "WIN-07",
+      "status": "pending",
+      "evidence": [],
+      "note": ""
+    },
+    {
+      "id": "WIN-08",
+      "status": "pending",
+      "evidence": [],
+      "note": ""
+    },
+    {
+      "id": "WIN-09",
+      "status": "pending",
+      "evidence": [],
+      "note": ""
+    },
+    {
+      "id": "WIN-10",
+      "status": "pending",
+      "evidence": [],
+      "note": ""
+    },
+    {
+      "id": "WIN-11",
+      "status": "pending",
+      "evidence": [],
+      "note": ""
+    },
+    {
+      "id": "WIN-12",
+      "status": "pending",
+      "evidence": [],
+      "note": ""
+    },
+    {
+      "id": "WIN-13",
+      "status": "pending",
+      "evidence": [],
+      "note": ""
+    },
+    {
+      "id": "WIN-14",
+      "status": "pending",
+      "evidence": [],
+      "note": ""
+    },
+    {
+      "id": "WIN-15",
+      "status": "pending",
+      "evidence": [],
+      "note": ""
+    },
+    {
+      "id": "WIN-16",
+      "status": "pending",
+      "evidence": [],
+      "note": ""
+    },
+    {
+      "id": "WIN-17",
+      "status": "pending",
+      "evidence": [],
+      "note": ""
+    },
+    {
+      "id": "WIN-18",
+      "status": "pending",
+      "evidence": [],
+      "note": ""
+    },
+    {
+      "id": "WIN-19",
+      "status": "pending",
+      "evidence": [],
+      "note": ""
+    },
+    {
+      "id": "WIN-20",
+      "status": "pending",
+      "evidence": [],
+      "note": ""
+    }
+  ],
+  "passedCount": 0,
+  "failedCount": 0,
+  "pendingCount": 20,
+  "releaseApproved": false,
+  "rule": "A passed item must be tied to immutable same-run evidence files named for that WIN id and the actual candidate artifact hashes. This ledger alone never signs or approves a release."
+}

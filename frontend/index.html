@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Borion Finance</title>
+<meta name="description" content="Controle financeiro pessoal — receitas, despesas, cartões e patrimônio.">
+<link rel="manifest" href="manifest.json?v=borion-7.12.6-modal-guard-fix">
+<meta name="theme-color" content="#060a10">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Borion Finance">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=logo4k">
+<link rel="shortcut icon" href="borion.ico?v=logo4k">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=logo4k">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=logo4k">
+<script>
+(function(){
+  try{
+    var raw=localStorage.getItem('mc_config');
+    var cfg=raw?JSON.parse(raw):{};
+    var choice=cfg.theme||'dark';
+    var resolved=choice==='system'&&window.matchMedia? (window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark') : choice;
+    resolved = resolved==='light'?'light':'dark';
+    document.documentElement.setAttribute('data-theme', resolved);
+    document.documentElement.setAttribute('data-theme-choice', choice);
+    var meta=document.querySelector('meta[name="theme-color"]');
+    if(meta) meta.setAttribute('content', resolved==='light'?'#f7f2e7':'#060a10');
+  }catch(e){ document.documentElement.setAttribute('data-theme','dark'); }
+})();
+</script>
+<link rel="preload" href="css/styles.css?v=borion-7.12.6-modal-guard-fix" as="style">
+<link rel="preload" href="borion-emblem.png?v=logo4k" as="image" type="image/png">
+<link rel="stylesheet" href="css/styles.css?v=borion-7.12.6-modal-guard-fix">
+  <link rel="stylesheet" href="css/borion-hub.css?v=borion-7.12.6-modal-guard-fix">
+  <link rel="stylesheet" href="css/charts-studio.css?v=borion-7.12.6-modal-guard-fix">
+  <link rel="stylesheet" href="css/planejamento.css?v=borion-7.12.6-modal-guard-fix">
+
+<style id="borion-version-badge-style">
+#borion_version_badge{
+  position:fixed;
+  right:max(12px,env(safe-area-inset-right));
+  bottom:max(10px,env(safe-area-inset-bottom));
+  z-index:2147483647;
+  padding:6px 9px;
+  border:1px solid rgba(214,174,91,.34);
+  border-radius:8px;
+  background:rgba(6,10,16,.82);
+  color:rgba(255,255,255,.82);
+  box-shadow:0 4px 18px rgba(0,0,0,.22);
+  font:700 12px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  letter-spacing:.03em;
+  pointer-events:none;
+  user-select:none;
+  -webkit-user-select:none;
+}
+html[data-theme="light"] #borion_version_badge{
+  background:rgba(255,255,255,.9);
+  color:rgba(17,24,39,.78);
+  border-color:rgba(145,105,27,.28);
+}
+</style>
+</head>
+<body>
+
+<div id="borion-intro-splash" class="borion-intro-hidden" role="status" aria-live="polite" aria-label="Carregando Borion Finance">
+  <img src="borion-emblem.png?v=logo4k" alt="Borion Finance">
+  <div class="splash-num">R$ 0,00</div>
+  <div class="splash-tag">Carregando</div>
+</div>
+<script>
+/* V7.11.25 — a animação de 0 a R$1.000.000 não dispara mais sozinha na abertura
+   da página (nesse momento ela concorria com o popup de escolha de conta do
+   Google, que rouba o foco, e passava despercebida). Agora ela só existe como
+   uma função (window.BorionIntroSplash.play) chamada pelo próprio fluxo de
+   login assim que a conta é escolhida/confirmada — Google, nuvem ou local. O
+   carregamento em si (tela "Preparando o Borion") não espera a animação
+   terminar, ele já roda por baixo em paralelo; a animação é só a camada visual
+   por cima, com no máximo ~2,4s, bem abaixo do teto de 3s pedido. */
+(function(){
+  var splash=document.getElementById('borion-intro-splash');
+  if(!splash){window.BorionIntroSplash={play:function(){return Promise.resolve();}};return;}
+  var numEl=splash.querySelector('.splash-num');
+  var played=false;
+  function money(value){
+    try{return new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL',minimumFractionDigits:2,maximumFractionDigits:2}).format(value);}
+    catch(e){return 'R$ '+Number(value||0).toFixed(2).replace('.',',');}
+  }
+  window.BorionIntroSplash={
+    play:function(opts){
+      if(played)return Promise.resolve();
+      played=true;
+      opts=opts||{};
+      var duration=Math.min(2800,Math.max(900,opts.duration||2400));
+      return new Promise(function(resolve){
+        document.body.classList.add('borion-intro-active');
+        splash.classList.remove('borion-intro-hidden');
+        var start=performance.now();
+        function tick(now){
+          var t=Math.min(1,(now-start)/duration);
+          var eased=1-Math.pow(1-t,4);
+          if(numEl)numEl.textContent=money(eased*1000000);
+          if(t<1){requestAnimationFrame(tick);return;}
+          setTimeout(function(){
+            splash.classList.add('is-leaving');
+            setTimeout(function(){
+              if(splash.parentNode)splash.parentNode.removeChild(splash);
+              document.body.classList.remove('borion-intro-active');
+              window.dispatchEvent(new CustomEvent('borion:intro-complete'));
+              resolve();
+            },240);
+          },90);
+        }
+        requestAnimationFrame(tick);
+      });
+    }
+  };
+})();
+</script>
+<div id="borion_version_badge" aria-label="Versão do Borion">7.12.6</div>
+<div id="root"><div id="borion-boot" class="borion-boot" role="status" aria-live="polite" aria-atomic="true"><div class="borion-boot-card"><div class="borion-boot-logo-wrap"><img class="borion-boot-logo" src="borion-watermark.png?v=logo4k" alt="Borion Finance"></div><div class="borion-boot-brand">BORION FINANCE</div><div class="borion-boot-spinner" aria-hidden="true"><span></span></div><h1 id="borion-boot-title">Preparando o Borion</h1><p id="borion-boot-detail">Carregando os componentes essenciais</p><div class="borion-boot-progress" aria-label="Progresso da inicialização"><span id="borion-boot-progress-bar" style="width:4%"></span></div><div class="borion-boot-meta"><span id="borion-boot-connection">Verificando conexão</span><span id="borion-boot-elapsed" hidden></span></div><p class="borion-boot-safe">Seus dados continuam protegidos.</p><div id="borion-boot-slow" class="borion-boot-slow" hidden></div><div id="borion-boot-error" class="borion-boot-error" hidden></div></div></div></div>
+<div id="modal-root"></div>
+<div id="toast-root"></div>
+
+
+<script defer src="js/core/00-release.js?v=borion-7.12.6-modal-guard-fix"></script>
+<script defer src="js/core/00-utils.js?v=borion-7.12.6-modal-guard-fix"></script>
+<script defer src="js/core/secure-json-vault.js?v=borion-7.12.6-modal-guard-fix"></script>
+<script defer src="js/boot/01i-boot-progress-v642.js?v=borion-7.12.6-modal-guard-fix"></script>
+<script defer src="js/drive/01j-remote-update-v642.js?v=borion-7.12.6-modal-guard-fix"></script>
+<script defer src="js/desktop/00-desktop-runtime.js?v=borion-7.12.6-modal-guard-fix"></script>
+<script defer src="js/core/01-storage-data-state.js?v=borion-7.12.6-modal-guard-fix"></script>
+<script defer src="js/core/01b-storage-provider.js?v=borion-7.12.6-modal-guard-fix"></script>
+<script defer src="js/desktop/01-desktop-storage-adapter.js?v=borion-7.12.6-modal-guard-fix"></script>
+<script defer src="js/drive/01c-google-drive-provider.js?v=borion-7.12.6-modal-guard-fix"></script>
+<script defer src="js/core/01d-data-guard.js?v=borion-7.12.6-modal-guard-fix"></script>
+<script defer src="js/sync/01e-sync-core-v640.js?v=borion-7.12.6-modal-guard-fix"></script>
+<script defer src="js/sync/01k-account-integrity-v700.js?v=borion-7.12.6-modal-guard-fix"></script>
+<script defer src="js/sync/01l-diagnostics-v700.js?v=borion-7.12.6-modal-guard-fix"></script>
+<script defer src="js/sync/01f-sync-queue-v640.js?v=borion-7.12.6-modal-guard-fix"></script>
+<script defer src="js/sync/01g-drive-journal-v640.js?v=borion-7.12.6-modal-guard-fix"></script>
+<script defer src="js/sync/01h-multitab-v640.js?v=borion-7.12.6-modal-guard-fix"></script>
+<script defer src="js/sync/29-fast-wal-v700-64665.js?v=borion-7.12.6-modal-guard-fix"></script>
+<script defer src="js/sync/29-security-isolated-v700-64665.js?v=borion-7.12.6-modal-guard-fix"></script>
+<script defer src="js/ui-shell/18-order-preferences.js?v=borion-7.12.6-modal-guard-fix"></script>
+<script defer src="js/ui-shell/25-module-layout.js?v=borion-7.12.6-modal-guard-fix"></script>
+<script defer src="js/features/02-backup-local.js?v=borion-7.12.6-modal-guard-fix"></script>
+<script defer src="js/features/17-borion-cloud.js?v=borion-7.12.6-modal-guard-fix"></script>
+<script defer src="js/ui-shell/03-modals-shared.js?v=borion-7.12.6-modal-guard-fix"></script>
+<script defer src="js/ui-shell/04-gate-shell.js?v=borion-7.12.6-modal-guard-fix"></script>
+<script defer src="js/core/05-calculations-charts.js?v=borion-7.12.6-modal-guard-fix"></script>
+<script defer src="js/features/35-tags.js?v=borion-7.12.6-modal-guard-fix"></script>
+<script defer src="js/pages/06-overview.js?v=borion-7.12.6-modal-guard-fix"></script>
+<script defer src="js/pages/07-budget.js?v=borion-7.12.6-modal-guard-fix"></script>
+<script defer src="js/pages/08-investments.js?v=borion-7.12.6-modal-guard-fix"></script>
+<script defer src="js/pages/09-patrimony-goals.js?v=borion-7.12.6-modal-guard-fix"></script>
+<script defer src="js/pages/32-foreign-currencies.js?v=borion-7.12.6-modal-guard-fix"></script>
+<script defer src="js/pages/10-cards-accounts.js?v=borion-7.12.6-modal-guard-fix"></script>
+<script defer src="js/pages/27-shared-purchases.js?v=borion-7.12.6-modal-guard-fix"></script>
+<script defer src="js/pages/31-refunds-estornos.js?v=borion-7.12.6-modal-guard-fix"></script>
+<script defer src="js/pages/11-agenda-notifications.js?v=borion-7.12.6-modal-guard-fix"></script>
+<script defer src="js/ui-shell/12-bank-filter-search.js?v=borion-7.12.6-modal-guard-fix"></script>
+<script defer src="js/pages/13-settings.js?v=borion-7.12.6-modal-guard-fix"></script>
+<script defer src="js/features/30-notes.js?v=borion-7.12.6-modal-guard-fix"></script>
+<script defer src="js/pages/33-charts-studio.js?v=borion-7.12.6-modal-guard-fix"></script>
+<script defer src="js/pages/34-planejamento.js?v=borion-7.12.6-modal-guard-fix"></script>
+<script defer data-borion-calculator-script="1" src="js/features/28-borion-calculator.js?v=borion-7.12.6-modal-guard-fix"></script>
+<script defer src="js/features/19-subscriptions.js?v=borion-7.12.6-modal-guard-fix"></script>
+<script defer src="js/ui-shell/20-smartphone-mode.js?v=borion-7.12.6-modal-guard-fix"></script>
+<script defer src="js/ui-shell/21-smartphone-history.js?v=borion-7.12.6-modal-guard-fix"></script>
+<script defer src="js/ui-shell/22-mobile-experience.js?v=borion-7.12.6-modal-guard-fix"></script>
+<script defer src="js/pages/15-cheques.js?v=borion-7.12.6-modal-guard-fix"></script>
+<script defer src="js/features/16-import-statement.js?v=borion-7.12.6-modal-guard-fix"></script>
+<script defer src="js/features/23-profile-import-review.js?v=borion-7.12.6-modal-guard-fix"></script>
+<script defer src="js/features/24-interconnections.js?v=borion-7.12.6-modal-guard-fix"></script>
+<script defer src="js/desktop/99-desktop-ui-overrides.js?v=borion-7.12.6-modal-guard-fix"></script>
+<script defer src="js/boot/14-events-boot-pwa.js?v=borion-7.12.6-modal-guard-fix"></script>
+  <script defer src="js/core/borion-hub.js?v=borion-7.12.6-modal-guard-fix"></script>
+<script>window.addEventListener('load',()=>window.BorionInterop?.start());</script>
+</body>
+</html>

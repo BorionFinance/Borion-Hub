@@ -1,0 +1,82 @@
+{
+  "bootRegressionConclusion": "No material first-render regression in this matched run: open+snapshot ratio is within 1%. Absolute timings in the 2026-08-28 runtime are much slower than the historical V8 checkpoint, so cross-runtime absolute numbers are not comparable.",
+  "comparisonVersion": 1,
+  "platform": "Linux-6.18.35-x86_64-with-glibc2.41",
+  "purpose": "Same-runtime regression comparison; absolute timings are environment-dependent.",
+  "python": "3.13.5",
+  "ratiosV9OverV8": {
+    "coreOpenMean": 1.0,
+    "healthCheck": 1.1692,
+    "openPlusSnapshotMean": 1.0019,
+    "seedImport": 0.9923,
+    "snapshotMean": 1.0442
+  },
+  "v8": {
+    "benchmarkVersion": 1,
+    "coreOpenMs": {
+      "max": 537.893,
+      "mean": 493.264,
+      "median": 494.243,
+      "min": 459.404
+    },
+    "designNote": "Startup performs canonical payload validation and count checks only; derived-index cryptographic fingerprinting remains in health/backup, outside first render.",
+    "fullHealthCheckMs": 2056.198,
+    "healthOk": true,
+    "loadAccountSnapshotMs": {
+      "max": 31.124,
+      "mean": 22.583,
+      "median": 25.631,
+      "min": 0.488
+    },
+    "openPlusSnapshotMs": {
+      "max": 563.524,
+      "mean": 515.847,
+      "median": 502.001,
+      "min": 484.282
+    },
+    "runs": 5,
+    "seedImportMs": 7748.426,
+    "snapshotTransactionCounts": [
+      50000,
+      50000,
+      50000,
+      50000,
+      50000
+    ],
+    "transactionCount": 50000
+  },
+  "v9Build": {
+    "benchmarkVersion": 1,
+    "coreOpenMs": {
+      "max": 544.807,
+      "mean": 493.264,
+      "median": 481.152,
+      "min": 453.169
+    },
+    "designNote": "Startup performs canonical payload validation and count checks only; derived-index cryptographic fingerprinting remains in health/backup, outside first render.",
+    "fullHealthCheckMs": 2404.168,
+    "healthOk": true,
+    "loadAccountSnapshotMs": {
+      "max": 37.821,
+      "mean": 23.581,
+      "median": 26.175,
+      "min": 0.565
+    },
+    "openPlusSnapshotMs": {
+      "max": 570.982,
+      "mean": 516.845,
+      "median": 518.972,
+      "min": 473.691
+    },
+    "runs": 5,
+    "seedImportMs": 7688.734,
+    "snapshotTransactionCounts": [
+      50000,
+      50000,
+      50000,
+      50000,
+      50000
+    ],
+    "transactionCount": 50000
+  }
+}

@@ -1,0 +1,390 @@
+{
+  "commandCount": 46,
+  "tauriScaffoldStatus": "46-commands-registered-acl-gated-46-source-prepared-uncompiled",
+  "nativeBuildPreflightStatus": "verified-read-only-fail-closed",
+  "commands": [
+    {
+      "command": "desktop_load_account",
+      "kind": "fixed",
+      "oracleFrozen": true,
+      "rustNativeStatus": "source-prepared-uncompiled"
+    },
+    {
+      "command": "desktop_health_check",
+      "kind": "fixed",
+      "oracleFrozen": true,
+      "rustNativeStatus": "source-prepared-uncompiled"
+    },
+    {
+      "command": "desktop_audit_references",
+      "kind": "fixed",
+      "oracleFrozen": true,
+      "rustNativeStatus": "source-prepared-uncompiled"
+    },
+    {
+      "command": "desktop_save_profile",
+      "kind": "fixed",
+      "oracleFrozen": true,
+      "rustNativeStatus": "source-prepared-uncompiled"
+    },
+    {
+      "command": "desktop_save_profiles",
+      "kind": "fixed",
+      "oracleFrozen": true,
+      "rustNativeStatus": "source-prepared-uncompiled"
+    },
+    {
+      "command": "desktop_save_config",
+      "kind": "fixed",
+      "oracleFrozen": true,
+      "rustNativeStatus": "source-prepared-uncompiled"
+    },
+    {
+      "command": "desktop_create_profile",
+      "kind": "fixed",
+      "oracleFrozen": true,
+      "rustNativeStatus": "source-prepared-uncompiled"
+    },
+    {
+      "command": "desktop_delete_profile",
+      "kind": "fixed",
+      "oracleFrozen": true,
+      "rustNativeStatus": "source-prepared-uncompiled"
+    },
+    {
+      "command": "desktop_list_deleted_profiles",
+      "kind": "fixed",
+      "oracleFrozen": true,
+      "rustNativeStatus": "source-prepared-uncompiled"
+    },
+    {
+      "command": "desktop_restore_deleted_profile",
+      "kind": "fixed",
+      "oracleFrozen": true,
+      "rustNativeStatus": "source-prepared-uncompiled"
+    },
+    {
+      "command": "desktop_apply_compound",
+      "kind": "fixed",
+      "oracleFrozen": true,
+      "rustNativeStatus": "source-prepared-uncompiled"
+    },
+    {
+      "command": "desktop_list_compound_operations",
+      "kind": "fixed",
+      "oracleFrozen": true,
+      "rustNativeStatus": "source-prepared-uncompiled"
+    },
+    {
+      "command": "desktop_create_backup",
+      "kind": "fixed",
+      "oracleFrozen": true,
+      "rustNativeStatus": "source-prepared-uncompiled"
+    },
+    {
+      "command": "desktop_account_create",
+      "kind": "entity-mutation",
+      "oracleFrozen": true,
+      "rustNativeStatus": "source-prepared-uncompiled"
+    },
+    {
+      "command": "desktop_account_update",
+      "kind": "entity-mutation",
+      "oracleFrozen": true,
+      "rustNativeStatus": "source-prepared-uncompiled"
+    },
+    {
+      "command": "desktop_account_delete",
+      "kind": "entity-mutation",
+      "oracleFrozen": true,
+      "rustNativeStatus": "source-prepared-uncompiled"
+    },
+    {
+      "command": "desktop_boleto_create",
+      "kind": "entity-mutation",
+      "oracleFrozen": true,
+      "rustNativeStatus": "source-prepared-uncompiled"
+    },
+    {
+      "command": "desktop_boleto_update",
+      "kind": "entity-mutation",
+      "oracleFrozen": true,
+      "rustNativeStatus": "source-prepared-uncompiled"
+    },
+    {
+      "command": "desktop_boleto_delete",
+      "kind": "entity-mutation",
+      "oracleFrozen": true,
+      "rustNativeStatus": "source-prepared-uncompiled"
+    },
+    {
+      "command": "desktop_card_create",
+      "kind": "entity-mutation",
+      "oracleFrozen": true,
+      "rustNativeStatus": "source-prepared-uncompiled"
+    },
+    {
+      "command": "desktop_card_update",
+      "kind": "entity-mutation",
+      "oracleFrozen": true,
+      "rustNativeStatus": "source-prepared-uncompiled"
+    },
+    {
+      "command": "desktop_card_delete",
+      "kind": "entity-mutation",
+      "oracleFrozen": true,
+      "rustNativeStatus": "source-prepared-uncompiled"
+    },
+    {
+      "command": "desktop_check_create",
+      "kind": "entity-mutation",
+      "oracleFrozen": true,
+      "rustNativeStatus": "source-prepared-uncompiled"
+    },
+    {
+      "command": "desktop_check_update",
+      "kind": "entity-mutation",
+      "oracleFrozen": true,
+      "rustNativeStatus": "source-prepared-uncompiled"
+    },
+    {
+      "command": "desktop_check_delete",
+      "kind": "entity-mutation",
+      "oracleFrozen": true,
+      "rustNativeStatus": "source-prepared-uncompiled"
+    },
+    {
+      "command": "desktop_fixed_expense_create",
+      "kind": "entity-mutation",
+      "oracleFrozen": true,
+      "rustNativeStatus": "source-prepared-uncompiled"
+    },
+    {
+      "command": "desktop_fixed_expense_update",
+      "kind": "entity-mutation",
+      "oracleFrozen": true,
+      "rustNativeStatus": "source-prepared-uncompiled"
+    },
+    {
+      "command": "desktop_fixed_expense_delete",
+      "kind": "entity-mutation",
+      "oracleFrozen": true,
+      "rustNativeStatus": "source-prepared-uncompiled"
+    },
+    {
+      "command": "desktop_goal_create",
+      "kind": "entity-mutation",
+      "oracleFrozen": true,
+      "rustNativeStatus": "source-prepared-uncompiled"
+    },
+    {
+      "command": "desktop_goal_update",
+      "kind": "entity-mutation",
+      "oracleFrozen": true,
+      "rustNativeStatus": "source-prepared-uncompiled"
+    },
+    {
+      "command": "desktop_goal_delete",
+      "kind": "entity-mutation",
+      "oracleFrozen": true,
+      "rustNativeStatus": "source-prepared-uncompiled"
+    },
+    {
+      "command": "desktop_reserve_box_create",
+      "kind": "entity-mutation",
+      "oracleFrozen": true,
+      "rustNativeStatus": "source-prepared-uncompiled"
+    },
+    {
+      "command": "desktop_reserve_box_update",
+      "kind": "entity-mutation",
+      "oracleFrozen": true,
+      "rustNativeStatus": "source-prepared-uncompiled"
+    },
+    {
+      "command": "desktop_reserve_box_delete",
+      "kind": "entity-mutation",
+      "oracleFrozen": true,
+      "rustNativeStatus": "source-prepared-uncompiled"
+    },
+    {
+      "command": "desktop_reserve_move_create",
+      "kind": "entity-mutation",
+      "oracleFrozen": true,
+      "rustNativeStatus": "source-prepared-uncompiled"
+    },
+    {
+      "command": "desktop_reserve_move_update",
+      "kind": "entity-mutation",
+      "oracleFrozen": true,
+      "rustNativeStatus": "source-prepared-uncompiled"
+    },
+    {
+      "command": "desktop_reserve_move_delete",
+      "kind": "entity-mutation",
+      "oracleFrozen": true,
+      "rustNativeStatus": "source-prepared-uncompiled"
+    },
+    {
+      "command": "desktop_subscription_create",
+      "kind": "entity-mutation",
+      "oracleFrozen": true,
+      "rustNativeStatus": "source-prepared-uncompiled"
+    },
+    {
+      "command": "desktop_subscription_update",
+      "kind": "entity-mutation",
+      "oracleFrozen": true,
+      "rustNativeStatus": "source-prepared-uncompiled"
+    },
+    {
+      "command": "desktop_subscription_delete",
+      "kind": "entity-mutation",
+      "oracleFrozen": true,
+      "rustNativeStatus": "source-prepared-uncompiled"
+    },
+    {
+      "command": "desktop_transaction_create",
+      "kind": "entity-mutation",
+      "oracleFrozen": true,
+      "rustNativeStatus": "source-prepared-uncompiled"
+    },
+    {
+      "command": "desktop_transaction_update",
+      "kind": "entity-mutation",
+      "oracleFrozen": true,
+      "rustNativeStatus": "source-prepared-uncompiled"
+    },
+    {
+      "command": "desktop_transaction_delete",
+      "kind": "entity-mutation",
+      "oracleFrozen": true,
+      "rustNativeStatus": "source-prepared-uncompiled"
+    },
+    {
+      "command": "desktop_transfer_create",
+      "kind": "entity-mutation",
+      "oracleFrozen": true,
+      "rustNativeStatus": "source-prepared-uncompiled"
+    },
+    {
+      "command": "desktop_transfer_update",
+      "kind": "entity-mutation",
+      "oracleFrozen": true,
+      "rustNativeStatus": "source-prepared-uncompiled"
+    },
+    {
+      "command": "desktop_transfer_delete",
+      "kind": "entity-mutation",
+      "oracleFrozen": true,
+      "rustNativeStatus": "source-prepared-uncompiled"
+    }
+  ],
+  "contractVersion": 4,
+  "matrixVersion": 15,
+  "rule": "All 46 commands have Rust source paths, but source-prepared is not passed. Do not mark any Rust/Tauri command passed or grant its ACL permission until cargo test/check and contract-v4 parity execute successfully on the frozen Windows toolchain.",
+  "sourcePreparedCommandCount": 46,
+  "nativePortPendingCommandCount": 0,
+  "compiledParityPassedCommandCount": 0,
+  "webviewGrantedCommandCount": 0,
+  "checkpoint": "V56",
+  "sourcePreparationSmoke": "46-command-dispatcher-smoke-source-ready-uncompiled",
+  "v15ParityHardening": [
+    "empty-compound-kind",
+    "save-config-profile-order-reconstruction",
+    "legacy-cloud-json-truthiness",
+    "borion-central-directory-full-consumption",
+    "windows-tauri-cli-project-directory-build"
+  ],
+  "compiledSmokePassedCommandCount": 0,
+  "compiledSmokeEvidenceStatus": "prepared-not-run-no-cargo",
+  "oracleParityPassedCommandCount": 0,
+  "v16CompiledEvidence": {
+    "markerCountExpected": 46,
+    "parserFailClosed": true,
+    "windowsRunner": "release/windows/run_compiled_command_smoke.ps1"
+  },
+  "contractV4ParityPassedCommandCount": 0,
+  "fullOracleEqualityPassedCommandCount": 0,
+  "compiledEvidenceStatus": "prepared-not-run-no-cargo",
+  "v17ContractBinding": {
+    "pythonVector": "port-contract/core-v6-vectors.json",
+    "livePythonVerifier": "tools/verify_port_contract.py",
+    "compiledContractMarkersExpected": 46,
+    "durableEvidenceRequiresBothSides": true
+  },
+  "v18Hardening": [
+    "deleted-profile-restore-canonical-payload-parity",
+    "independent-tauri-cli-version-freeze"
+  ],
+  "v19AclPromotion": {
+    "exactCommandsRequired": 46,
+    "provenanceHashesRequired": [
+      "Cargo.lock",
+      "core-v6-vectors.json",
+      "NATIVE_PORT_MATRIX.json"
+    ],
+    "sealedCapabilityRemainsLocked": true
+  },
+  "v20WindowsAcceptanceEvidence": {
+    "matrixTests": 20,
+    "sealedPassed": 0,
+    "candidateMachineBindingRequired": true,
+    "perTestHashedEvidenceRequired": true
+  },
+  "v21FinalGate": {
+    "primaryBlocks": 4,
+    "compiledCommandsRequired": 46,
+    "windowsTestsRequired": 20,
+    "compressedRarFixturesRequired": 2,
+    "realMigrationStagesRequired": 2,
+    "releaseReadyAtCheckpoint": false
+  },
+  "negativeContractV4RequiredCaseCount": 20,
+  "negativeContractV4PassedCaseCount": 0,
+  "v22NegativeContract": {
+    "structuredInvalidCasesRequired": 20,
+    "compiledPassedAtCheckpoint": 0,
+    "durableEvidenceRequiresExactSet": true
+  },
+  "v23SignedCandidate": {
+    "sealedSignedArtifactEvidenceRequired": true,
+    "checkpointSignedCandidatePresent": false
+  },
+  "v24EvidenceIntegrity": {
+    "rarArtifactsRehashed": true,
+    "updaterEvidenceRehashed": true,
+    "migrationSourceRehashed": true
+  },
+  "v25RestoreArchiveHardening": {
+    "restoreHealthBeforeCommit": true,
+    "restoreRollbackRegressionSourceReady": true,
+    "borionDatabasePathBound": true
+  },
+  "tauriCliVersion": "2.11.4",
+  "sourceHardeningRevision": "V50",
+  "v33V38Hardening": [
+    "newest-snapshot-wins",
+    "profile-create-recovery",
+    "exact-commit-reconciliation",
+    "full-rust-panic-free",
+    "restore-tombstone-consume",
+    "delete-commit-reconciliation"
+  ],
+  "v39V44Hardening": [
+    "V39 native close-guard registration retries late Tauri window API, is idempotent and fails closed if unavailable",
+    "V40 Python/Rust restore lifecycle consumes tombstones atomically and supports exact idempotent lost-response retry",
+    "V41 profile-delete recovery backup paths are canonicalized and confined to the host-owned recovery directory",
+    "V42 failed profile-delete transactions remove just-created orphan backups while successful deletes retain backup evidence",
+    "V43 restore binds verified backup to exact tombstone profile metadata plus finance payload hash",
+    "V44 signed EXE/NSIS evidence is bound to the unsigned Tauri candidate with an Authenticode-stable PE content fingerprint"
+  ],
+  "v45V50Hardening": [
+    "V45 profile delete drains payload, profile-list metadata and config before native deletion",
+    "V46 durable restore receipt is keyed per tombstone so lost-response retry survives later restores",
+    "V47 ambiguous delete requires deep cryptographic verification of the tombstone recovery backup",
+    "V48 mock runtime mirrors native profile omission, tombstone consumption and restore retry semantics",
+    "V49 post-commit rollback refuses to clobber a newer concurrent profile revision",
+    "V50 rollback ownership CAS and recovery execute under one BEGIN IMMEDIATE writer transaction"
+  ]
+}

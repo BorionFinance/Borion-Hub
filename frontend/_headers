@@ -1,0 +1,47 @@
+# Borion Finance 7.10.19 — Cloudflare Pages
+# Assets usam query string versionada (?v=borion-...), então podem ficar imutáveis
+# no navegador sem impedir deploys novos: cada release ganha uma URL diferente.
+
+/js/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/css/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/borion-emblem.png
+  Cache-Control: public, max-age=31536000, immutable
+/borion-watermark.png
+  Cache-Control: public, max-age=31536000, immutable
+/icon-192.png
+  Cache-Control: public, max-age=31536000, immutable
+/icon-192-maskable.png
+  Cache-Control: public, max-age=31536000, immutable
+/icon-512.png
+  Cache-Control: public, max-age=31536000, immutable
+/icon-512-maskable.png
+  Cache-Control: public, max-age=31536000, immutable
+/apple-touch-icon.png
+  Cache-Control: public, max-age=31536000, immutable
+/favicon-16.png
+  Cache-Control: public, max-age=31536000, immutable
+/favicon-32.png
+  Cache-Control: public, max-age=31536000, immutable
+/favicon-48.png
+  Cache-Control: public, max-age=31536000, immutable
+/borion.ico
+  Cache-Control: public, max-age=31536000, immutable
+
+/manifest.json
+  Cache-Control: public, max-age=86400
+
+/
+  Cache-Control: no-cache, must-revalidate
+/index.html
+  Cache-Control: no-cache, must-revalidate
+/sw.js
+  Cache-Control: no-cache, no-store, must-revalidate
+/release.json
+  Cache-Control: no-cache, no-store, must-revalidate

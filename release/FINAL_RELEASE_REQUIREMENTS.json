@@ -1,0 +1,81 @@
+{
+  "requirementsVersion": 5,
+  "rule": "READY means all target-runtime evidence is present, coherent, and bound to the same candidateRunId + signed candidate. Prepared source or prototype-only proof never counts as release evidence.",
+  "primaryBlocks": [
+    {
+      "id": "rust-tauri-compiled-parity",
+      "counter": "46/46 commands",
+      "required": [
+        "compiled-command-smoke.json",
+        "candidate-build.json",
+        "46 compiled smoke passes",
+        "46 contract-v4 passes",
+        "matching Cargo.lock/vector/matrix provenance",
+        "20 negative contract-v4 passes",
+        "acl-promotion.json",
+        "candidate-build SHA-256 binding to compiled smoke + ACL audit",
+        "self-contained final-root copy of candidate/smoke/ACL provenance",
+        "candidate-build evidenceVersion=4 with unique candidateRunId",
+        "release environment policy V1 clean: no build-semantic Cargo/Rust/Python/native compiler overrides",
+        "no effective .cargo/config or .cargo/config.toml in project/ancestor/Cargo-home hierarchy",
+        "MSVC/Windows SDK cl.exe/link.exe/rc.exe/mt.exe exact path + SHA-256 binding",
+        "PATH/PATHEXT/SystemRoot/ComSpec/user-home environment context SHA-256 continuity across candidate phases"
+      ]
+    },
+    {
+      "id": "rar-compressed-windows",
+      "counter": "2/2 real compressed fixtures",
+      "required": [
+        "rar-compressed-evidence.json",
+        "RAR4 compressed",
+        "RAR5 compressed",
+        "rar-backend-license.json",
+        "sealed fixture/backend paths re-hashed by final gate",
+        "rar-compressed-raw-report.json",
+        "raw verifier report SHA-256 cross-binding to sealed fixtures",
+        "RAR report/backend license bound to exact signed-candidate SHA-256, candidateRunId and candidate EXE SHA-256"
+      ]
+    },
+    {
+      "id": "windows-release",
+      "counter": "20/20 WIN tests",
+      "required": [
+        "windows-acceptance-results.json",
+        "machine-build-evidence.json",
+        "valid EXE/installer signatures",
+        "updater-rollback-evidence.json",
+        "signed-candidate.json",
+        "evidence-local signed artifacts re-hashed",
+        "updater step evidence + before/after database hashes re-hashed",
+        "signed-candidate bound to exact candidate-build.json",
+        "updater evidence bound to exact signed-candidate.json",
+        "create-once Windows evidence namespace/ledger",
+        "EXE + installer same Authenticode certificate thumbprint",
+        "exact final-root filenames/path confinement for ledger bindings and passed evidence",
+        "signed sealer cleans partial final root on failure",
+        "machine evidence bound to exact final-root signed artifacts + computer-info hash",
+        "Windows ledger resultsVersion=3 bound to current matrix SHA-256 + candidateRunId",
+        "passed WIN evidence filenames begin with their WIN id and are not reused across passed rows",
+        "updater evidence schema v4 bound to candidateRunId",
+        "updater before/after database snapshots confined to the same final evidence root"
+      ]
+    },
+    {
+      "id": "real-data-migration",
+      "counter": "2-stage same-source proof",
+      "required": [
+        "real-migration-before-after.json",
+        "real-migration-rust-final.json",
+        "same source SHA-256 and authority hash",
+        "real-migration-source-binding.json",
+        "actual anonymized source file re-hashed at final gate",
+        "Python/Rust reports use exact final-root filenames",
+        "binding stores and re-hashes exact final-root report paths",
+        "compiled Rust report includes exact candidateRunId + candidate EXE SHA-256",
+        "binding schema v4 re-hashes exact signed-candidate.json and preserves same candidateRunId",
+        "raw anonymized migration source must remain a regular non-link private file outside the final evidence root"
+      ]
+    }
+  ],
+  "overlapNote": "Signing, updater, RAR and migration also appear inside WIN-xx acceptance. Do not sum category counters as independent work items."
+}

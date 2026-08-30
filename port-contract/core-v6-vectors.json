@@ -1,0 +1,1649 @@
+{
+  "canonicalJson": {
+    "rejectDuplicateObjectKeys": true,
+    "rejectNonFiniteNumbers": true,
+    "strictUtf8": true,
+    "vectors": [
+      {
+        "expectedCanonical": "{\"a\":2,\"m\":{\"a\":2,\"b\":1},\"z\":1}",
+        "name": "key-order",
+        "sha256": "040a76376d64cb2d2c9def7c0bce8545b6025269969c62f93c3f0480d1357a70",
+        "value": {
+          "a": 2,
+          "m": {
+            "a": 2,
+            "b": 1
+          },
+          "z": 1
+        }
+      },
+      {
+        "expectedCanonical": "{\"a\":\"ascii\",\"Á\":\"accent\",\"ä\":\"diaeresis\",\"😀\":\"emoji\"}",
+        "name": "unicode-key-order",
+        "sha256": "dc773ff377b580ae97b8007056892ad5ba132f0983391971866e0cbb6cc881a6",
+        "value": {
+          "a": "ascii",
+          "Á": "accent",
+          "ä": "diaeresis",
+          "😀": "emoji"
+        }
+      },
+      {
+        "expectedCanonical": "{\"emoji\":\"💰\",\"pt\":\"São Paulo — café\",\"symbol\":\"R$\"}",
+        "name": "unicode-values",
+        "sha256": "954c887d178c157a28a2a48c27bde56fea7ec9d29947c49b179215d24d35b6a6",
+        "value": {
+          "emoji": "💰",
+          "pt": "São Paulo — café",
+          "symbol": "R$"
+        }
+      },
+      {
+        "expectedCanonical": "{\"x\":[3,{\"a\":null,\"b\":false},[1,2]],\"zero\":0}",
+        "name": "nested-arrays",
+        "sha256": "0a2f4d644eb03a8f0ec65d0b0d5cc0383b0decace5e1cc32a0e8d7dd90a18623",
+        "value": {
+          "x": [
+            3,
+            {
+              "a": null,
+              "b": false
+            },
+            [
+              1,
+              2
+            ]
+          ],
+          "zero": 0
+        }
+      },
+      {
+        "expectedCanonical": "{\"large\":9007199254740991,\"small\":-1,\"zero\":0}",
+        "name": "integer-boundaries",
+        "sha256": "5647b3d28b8dd495f5d9844d82091448a0b665f90b597e247dd875fda3ae1d5f",
+        "value": {
+          "large": 9007199254740991,
+          "small": -1,
+          "zero": 0
+        }
+      },
+      {
+        "expectedCanonical": "{\"fraction\":0.125,\"negzero\":-0.0,\"tiny\":1e-06,\"wholeFloat\":10.0}",
+        "name": "numeric-rendering",
+        "sha256": "fd70c9685453a8100e57952da72b17587bcb3241a97a3c5d185e1acbb2e6b524",
+        "value": {
+          "fraction": 0.125,
+          "negzero": -0.0,
+          "tiny": 1e-06,
+          "wholeFloat": 10.0
+        }
+      }
+    ]
+  },
+  "commandNegativeTranscript": {
+    "allErrorType": "ValidationError",
+    "caseCount": 20,
+    "cases": [
+      {
+        "command": "desktop_transaction_delete",
+        "errorType": "ValidationError",
+        "name": "revision-string",
+        "payload": {
+          "entityId": "tx1a",
+          "expectedRevision": "1",
+          "profileId": "p1"
+        }
+      },
+      {
+        "command": "desktop_transaction_delete",
+        "errorType": "ValidationError",
+        "name": "revision-bool",
+        "payload": {
+          "entityId": "tx1a",
+          "expectedRevision": true,
+          "profileId": "p1"
+        }
+      },
+      {
+        "command": "desktop_transaction_delete",
+        "errorType": "ValidationError",
+        "name": "revision-float",
+        "payload": {
+          "entityId": "tx1a",
+          "expectedRevision": 1.0,
+          "profileId": "p1"
+        }
+      },
+      {
+        "command": "desktop_transaction_delete",
+        "errorType": "ValidationError",
+        "name": "revision-negative",
+        "payload": {
+          "entityId": "tx1a",
+          "expectedRevision": -1,
+          "profileId": "p1"
+        }
+      },
+      {
+        "command": "desktop_transaction_delete",
+        "errorType": "ValidationError",
+        "name": "profile-id-number",
+        "payload": {
+          "entityId": "tx1a",
+          "expectedRevision": 1,
+          "profileId": 1
+        }
+      },
+      {
+        "command": "desktop_transaction_delete",
+        "errorType": "ValidationError",
+        "name": "entity-id-number",
+        "payload": {
+          "entityId": 123,
+          "expectedRevision": 1,
+          "profileId": "p1"
+        }
+      },
+      {
+        "command": "desktop_list_compound_operations",
+        "errorType": "ValidationError",
+        "name": "compound-limit-string",
+        "payload": {
+          "limit": "10",
+          "profileId": "p1"
+        }
+      },
+      {
+        "command": "desktop_list_compound_operations",
+        "errorType": "ValidationError",
+        "name": "compound-limit-zero",
+        "payload": {
+          "limit": 0,
+          "profileId": "p1"
+        }
+      },
+      {
+        "command": "desktop_list_compound_operations",
+        "errorType": "ValidationError",
+        "name": "compound-limit-over",
+        "payload": {
+          "limit": 501,
+          "profileId": "p1"
+        }
+      },
+      {
+        "command": "desktop_create_backup",
+        "errorType": "ValidationError",
+        "name": "backup-reason-object",
+        "payload": {
+          "reason": {
+            "bad": true
+          }
+        }
+      },
+      {
+        "command": "desktop_create_backup",
+        "errorType": "ValidationError",
+        "name": "backup-reason-overlong",
+        "payload": {
+          "reason": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        }
+      },
+      {
+        "command": "desktop_save_config",
+        "errorType": "ValidationError",
+        "name": "save-config-array",
+        "payload": {
+          "config": []
+        }
+      },
+      {
+        "command": "desktop_save_profiles",
+        "errorType": "ValidationError",
+        "name": "save-profiles-object",
+        "payload": {
+          "profiles": {}
+        }
+      },
+      {
+        "command": "desktop_audit_references",
+        "errorType": "ValidationError",
+        "name": "audit-profile-number",
+        "payload": {
+          "profileId": 123
+        }
+      },
+      {
+        "command": "desktop_transaction_create",
+        "errorType": "ValidationError",
+        "name": "create-item-missing",
+        "payload": {
+          "expectedRevision": 1,
+          "profileId": "p1"
+        }
+      },
+      {
+        "command": "desktop_transaction_update",
+        "errorType": "ValidationError",
+        "name": "update-patch-missing",
+        "payload": {
+          "entityId": "tx1a",
+          "expectedRevision": 1,
+          "profileId": "p1"
+        }
+      },
+      {
+        "command": "desktop_transaction_delete",
+        "errorType": "ValidationError",
+        "name": "delete-revision-missing",
+        "payload": {
+          "entityId": "tx1a",
+          "profileId": "p1"
+        }
+      },
+      {
+        "command": "desktop_apply_compound",
+        "errorType": "ValidationError",
+        "name": "compound-empty",
+        "payload": {
+          "expectedRevision": 1,
+          "operations": [],
+          "profileId": "p1"
+        }
+      },
+      {
+        "command": "desktop_create_profile",
+        "errorType": "ValidationError",
+        "name": "create-profile-nonobject",
+        "payload": {
+          "profile": []
+        }
+      },
+      {
+        "command": "desktop_restore_deleted_profile",
+        "errorType": "ValidationError",
+        "name": "restore-tombstone-missing",
+        "payload": {}
+      }
+    ]
+  },
+  "compound": {
+    "afterAccountBank": "Contract Bank",
+    "afterCanonicalSha256": "5800452ca4db4a44a535f36727e92e24e33952dfc8f78159d56c9fb25e6b61a1",
+    "afterTransactionName": "Contract Edited",
+    "auditKind": "port_contract",
+    "auditOperationCount": 2,
+    "beforeCanonicalSha256": "645cdabccfac5d744b70e2a89636f6b3ce1691ad5adcd8a7a66ab089985b6842",
+    "operationCount": 2,
+    "resultAfterSha256": "5800452ca4db4a44a535f36727e92e24e33952dfc8f78159d56c9fb25e6b61a1",
+    "resultBeforeSha256": "645cdabccfac5d744b70e2a89636f6b3ce1691ad5adcd8a7a66ab089985b6842",
+    "revisionAfter": 2,
+    "revisionBefore": 1
+  },
+  "contractVersion": 4,
+  "crudTranscript": {
+    "commandCount": 33,
+    "endRevision": 34,
+    "families": [
+      {
+        "createShape": {
+          "keys": [
+            "entity",
+            "ok",
+            "revision"
+          ],
+          "type": "object"
+        },
+        "deleteShape": {
+          "keys": [
+            "deleted",
+            "ok",
+            "revision"
+          ],
+          "type": "object"
+        },
+        "entityId": "contract-account",
+        "family": "account",
+        "missingAtCurrentRevisionDeleted": false,
+        "path": "contas",
+        "revisionAfterCreate": 2,
+        "revisionAfterDelete": 4,
+        "revisionAfterMissingNoop": 4,
+        "revisionAfterUpdate": 3,
+        "revisionBefore": 1,
+        "staleDeleteErrorType": "ConflictError",
+        "updateShape": {
+          "keys": [
+            "entity",
+            "ok",
+            "revision"
+          ],
+          "type": "object"
+        }
+      },
+      {
+        "createShape": {
+          "keys": [
+            "entity",
+            "ok",
+            "revision"
+          ],
+          "type": "object"
+        },
+        "deleteShape": {
+          "keys": [
+            "deleted",
+            "ok",
+            "revision"
+          ],
+          "type": "object"
+        },
+        "entityId": "contract-boleto",
+        "family": "boleto",
+        "missingAtCurrentRevisionDeleted": false,
+        "path": "boletos",
+        "revisionAfterCreate": 5,
+        "revisionAfterDelete": 7,
+        "revisionAfterMissingNoop": 7,
+        "revisionAfterUpdate": 6,
+        "revisionBefore": 4,
+        "staleDeleteErrorType": "ConflictError",
+        "updateShape": {
+          "keys": [
+            "entity",
+            "ok",
+            "revision"
+          ],
+          "type": "object"
+        }
+      },
+      {
+        "createShape": {
+          "keys": [
+            "entity",
+            "ok",
+            "revision"
+          ],
+          "type": "object"
+        },
+        "deleteShape": {
+          "keys": [
+            "deleted",
+            "ok",
+            "revision"
+          ],
+          "type": "object"
+        },
+        "entityId": "contract-card",
+        "family": "card",
+        "missingAtCurrentRevisionDeleted": false,
+        "path": "cartoes",
+        "revisionAfterCreate": 8,
+        "revisionAfterDelete": 10,
+        "revisionAfterMissingNoop": 10,
+        "revisionAfterUpdate": 9,
+        "revisionBefore": 7,
+        "staleDeleteErrorType": "ConflictError",
+        "updateShape": {
+          "keys": [
+            "entity",
+            "ok",
+            "revision"
+          ],
+          "type": "object"
+        }
+      },
+      {
+        "createShape": {
+          "keys": [
+            "entity",
+            "ok",
+            "revision"
+          ],
+          "type": "object"
+        },
+        "deleteShape": {
+          "keys": [
+            "deleted",
+            "ok",
+            "revision"
+          ],
+          "type": "object"
+        },
+        "entityId": "contract-check",
+        "family": "check",
+        "missingAtCurrentRevisionDeleted": false,
+        "path": "cheques.items",
+        "revisionAfterCreate": 11,
+        "revisionAfterDelete": 13,
+        "revisionAfterMissingNoop": 13,
+        "revisionAfterUpdate": 12,
+        "revisionBefore": 10,
+        "staleDeleteErrorType": "ConflictError",
+        "updateShape": {
+          "keys": [
+            "entity",
+            "ok",
+            "revision"
+          ],
+          "type": "object"
+        }
+      },
+      {
+        "createShape": {
+          "keys": [
+            "entity",
+            "ok",
+            "revision"
+          ],
+          "type": "object"
+        },
+        "deleteShape": {
+          "keys": [
+            "deleted",
+            "ok",
+            "revision"
+          ],
+          "type": "object"
+        },
+        "entityId": "contract-fixed_expense",
+        "family": "fixed_expense",
+        "missingAtCurrentRevisionDeleted": false,
+        "path": "fixas",
+        "revisionAfterCreate": 14,
+        "revisionAfterDelete": 16,
+        "revisionAfterMissingNoop": 16,
+        "revisionAfterUpdate": 15,
+        "revisionBefore": 13,
+        "staleDeleteErrorType": "ConflictError",
+        "updateShape": {
+          "keys": [
+            "entity",
+            "ok",
+            "revision"
+          ],
+          "type": "object"
+        }
+      },
+      {
+        "createShape": {
+          "keys": [
+            "entity",
+            "ok",
+            "revision"
+          ],
+          "type": "object"
+        },
+        "deleteShape": {
+          "keys": [
+            "deleted",
+            "ok",
+            "revision"
+          ],
+          "type": "object"
+        },
+        "entityId": "contract-goal",
+        "family": "goal",
+        "missingAtCurrentRevisionDeleted": false,
+        "path": "metas",
+        "revisionAfterCreate": 17,
+        "revisionAfterDelete": 19,
+        "revisionAfterMissingNoop": 19,
+        "revisionAfterUpdate": 18,
+        "revisionBefore": 16,
+        "staleDeleteErrorType": "ConflictError",
+        "updateShape": {
+          "keys": [
+            "entity",
+            "ok",
+            "revision"
+          ],
+          "type": "object"
+        }
+      },
+      {
+        "createShape": {
+          "keys": [
+            "entity",
+            "ok",
+            "revision"
+          ],
+          "type": "object"
+        },
+        "deleteShape": {
+          "keys": [
+            "deleted",
+            "ok",
+            "revision"
+          ],
+          "type": "object"
+        },
+        "entityId": "contract-reserve_box",
+        "family": "reserve_box",
+        "missingAtCurrentRevisionDeleted": false,
+        "path": "reservas.boxes",
+        "revisionAfterCreate": 20,
+        "revisionAfterDelete": 22,
+        "revisionAfterMissingNoop": 22,
+        "revisionAfterUpdate": 21,
+        "revisionBefore": 19,
+        "staleDeleteErrorType": "ConflictError",
+        "updateShape": {
+          "keys": [
+            "entity",
+            "ok",
+            "revision"
+          ],
+          "type": "object"
+        }
+      },
+      {
+        "createShape": {
+          "keys": [
+            "entity",
+            "ok",
+            "revision"
+          ],
+          "type": "object"
+        },
+        "deleteShape": {
+          "keys": [
+            "deleted",
+            "ok",
+            "revision"
+          ],
+          "type": "object"
+        },
+        "entityId": "contract-reserve_move",
+        "family": "reserve_move",
+        "missingAtCurrentRevisionDeleted": false,
+        "path": "reservas.moves",
+        "revisionAfterCreate": 23,
+        "revisionAfterDelete": 25,
+        "revisionAfterMissingNoop": 25,
+        "revisionAfterUpdate": 24,
+        "revisionBefore": 22,
+        "staleDeleteErrorType": "ConflictError",
+        "updateShape": {
+          "keys": [
+            "entity",
+            "ok",
+            "revision"
+          ],
+          "type": "object"
+        }
+      },
+      {
+        "createShape": {
+          "keys": [
+            "entity",
+            "ok",
+            "revision"
+          ],
+          "type": "object"
+        },
+        "deleteShape": {
+          "keys": [
+            "deleted",
+            "ok",
+            "revision"
+          ],
+          "type": "object"
+        },
+        "entityId": "contract-subscription",
+        "family": "subscription",
+        "missingAtCurrentRevisionDeleted": false,
+        "path": "assinaturas",
+        "revisionAfterCreate": 26,
+        "revisionAfterDelete": 28,
+        "revisionAfterMissingNoop": 28,
+        "revisionAfterUpdate": 27,
+        "revisionBefore": 25,
+        "staleDeleteErrorType": "ConflictError",
+        "updateShape": {
+          "keys": [
+            "entity",
+            "ok",
+            "revision"
+          ],
+          "type": "object"
+        }
+      },
+      {
+        "createShape": {
+          "keys": [
+            "entity",
+            "ok",
+            "revision"
+          ],
+          "type": "object"
+        },
+        "deleteShape": {
+          "keys": [
+            "deleted",
+            "ok",
+            "revision"
+          ],
+          "type": "object"
+        },
+        "entityId": "contract-transaction",
+        "family": "transaction",
+        "missingAtCurrentRevisionDeleted": false,
+        "path": "transacoes",
+        "revisionAfterCreate": 29,
+        "revisionAfterDelete": 31,
+        "revisionAfterMissingNoop": 31,
+        "revisionAfterUpdate": 30,
+        "revisionBefore": 28,
+        "staleDeleteErrorType": "ConflictError",
+        "updateShape": {
+          "keys": [
+            "entity",
+            "ok",
+            "revision"
+          ],
+          "type": "object"
+        }
+      },
+      {
+        "createShape": {
+          "keys": [
+            "entity",
+            "ok",
+            "revision"
+          ],
+          "type": "object"
+        },
+        "deleteShape": {
+          "keys": [
+            "deleted",
+            "ok",
+            "revision"
+          ],
+          "type": "object"
+        },
+        "entityId": "contract-transfer",
+        "family": "transfer",
+        "missingAtCurrentRevisionDeleted": false,
+        "path": "transferencias",
+        "revisionAfterCreate": 32,
+        "revisionAfterDelete": 34,
+        "revisionAfterMissingNoop": 34,
+        "revisionAfterUpdate": 33,
+        "revisionBefore": 31,
+        "staleDeleteErrorType": "ConflictError",
+        "updateShape": {
+          "keys": [
+            "entity",
+            "ok",
+            "revision"
+          ],
+          "type": "object"
+        }
+      }
+    ],
+    "familyCount": 11,
+    "payloadCanonicalSha256": "645cdabccfac5d744b70e2a89636f6b3ce1691ad5adcd8a7a66ab089985b6842",
+    "profileId": "p1",
+    "startRevision": 1
+  },
+  "dataGuard": {
+    "errorType": "IntegrityError",
+    "payloadShaAfter": "5800452ca4db4a44a535f36727e92e24e33952dfc8f78159d56c9fb25e6b61a1",
+    "payloadShaBefore": "5800452ca4db4a44a535f36727e92e24e33952dfc8f78159d56c9fb25e6b61a1",
+    "revisionAfter": 2,
+    "revisionBefore": 2,
+    "scenario": "zero-critical-cheques-without-new-tombstone"
+  },
+  "fixedCommandTranscript": {
+    "allFixedCommandsExercised": true,
+    "commandCount": 13,
+    "commands": [
+      {
+        "command": "desktop_load_account",
+        "ok": true,
+        "shape": {
+          "keys": [
+            "__desktopMeta",
+            "__syncMeta640",
+            "config",
+            "dataByProfile",
+            "profiles"
+          ],
+          "type": "object"
+        }
+      },
+      {
+        "command": "desktop_health_check",
+        "ok": true,
+        "shape": {
+          "keys": [
+            "compoundOperationCount",
+            "derivedIndexIntegrity",
+            "entityTombstoneCount",
+            "expectedSchemaVersion",
+            "foreignKeyIssueCount",
+            "integrityCheck",
+            "ok",
+            "profileCount",
+            "profileTombstoneCount",
+            "profiles",
+            "schemaVersion"
+          ],
+          "type": "object"
+        }
+      },
+      {
+        "command": "desktop_audit_references",
+        "ok": true,
+        "shape": {
+          "keys": [
+            "counts",
+            "issues",
+            "profileId",
+            "valid"
+          ],
+          "type": "object"
+        }
+      },
+      {
+        "command": "desktop_save_profile",
+        "ok": true,
+        "shape": {
+          "keys": [
+            "compoundGuard",
+            "dataGuard",
+            "inventory",
+            "normalizedEntities",
+            "profileId",
+            "referenceIntegrity",
+            "revision"
+          ],
+          "type": "object"
+        }
+      },
+      {
+        "command": "desktop_save_profiles",
+        "ok": true,
+        "shape": {
+          "keys": [
+            "preservedDatabaseProfiles",
+            "saved"
+          ],
+          "type": "object"
+        }
+      },
+      {
+        "command": "desktop_save_config",
+        "ok": true,
+        "shape": {
+          "keys": [
+            "config",
+            "ok"
+          ],
+          "type": "object"
+        }
+      },
+      {
+        "command": "desktop_create_profile",
+        "ok": true,
+        "shape": {
+          "keys": [
+            "ok",
+            "profile",
+            "revision"
+          ],
+          "type": "object"
+        }
+      },
+      {
+        "command": "desktop_delete_profile",
+        "ok": true,
+        "shape": {
+          "keys": [
+            "backup",
+            "deleted",
+            "ok",
+            "profileId"
+          ],
+          "type": "object"
+        }
+      },
+      {
+        "command": "desktop_list_deleted_profiles",
+        "ok": true,
+        "shape": {
+          "keys": [
+            "items",
+            "ok"
+          ],
+          "type": "object"
+        }
+      },
+      {
+        "command": "desktop_restore_deleted_profile",
+        "ok": true,
+        "shape": {
+          "keys": [
+            "backup",
+            "ok",
+            "profileId",
+            "revision",
+            "tombstoneConsumed",
+            "tombstoneId"
+          ],
+          "type": "object"
+        }
+      },
+      {
+        "command": "desktop_apply_compound",
+        "ok": true,
+        "shape": {
+          "keys": [
+            "afterSha256",
+            "beforeSha256",
+            "kind",
+            "normalizedEntities",
+            "ok",
+            "operationCount",
+            "operationId",
+            "profileId",
+            "referenceIntegrity",
+            "results",
+            "revision"
+          ],
+          "type": "object"
+        }
+      },
+      {
+        "command": "desktop_list_compound_operations",
+        "ok": true,
+        "shape": {
+          "keys": [
+            "ok",
+            "operations"
+          ],
+          "type": "object"
+        }
+      },
+      {
+        "command": "desktop_create_backup",
+        "ok": true,
+        "shape": {
+          "keys": [
+            "manifest",
+            "ok",
+            "path",
+            "rotation"
+          ],
+          "type": "object"
+        }
+      }
+    ]
+  },
+  "ipcStrictness": {
+    "allErrorType": "ValidationError",
+    "caseCount": 15,
+    "cases": [
+      {
+        "errorType": "ValidationError",
+        "name": "payload-empty-array"
+      },
+      {
+        "errorType": "ValidationError",
+        "name": "revision-string"
+      },
+      {
+        "errorType": "ValidationError",
+        "name": "revision-bool"
+      },
+      {
+        "errorType": "ValidationError",
+        "name": "revision-float"
+      },
+      {
+        "errorType": "ValidationError",
+        "name": "revision-negative"
+      },
+      {
+        "errorType": "ValidationError",
+        "name": "profile-id-number"
+      },
+      {
+        "errorType": "ValidationError",
+        "name": "entity-id-number"
+      },
+      {
+        "errorType": "ValidationError",
+        "name": "limit-string"
+      },
+      {
+        "errorType": "ValidationError",
+        "name": "backup-reason-object"
+      },
+      {
+        "errorType": "ValidationError",
+        "name": "duplicate-json-top"
+      },
+      {
+        "errorType": "ValidationError",
+        "name": "duplicate-json-nested"
+      },
+      {
+        "errorType": "ValidationError",
+        "name": "invalid-utf8"
+      },
+      {
+        "errorType": "ValidationError",
+        "name": "invalid-unicode-surrogate"
+      },
+      {
+        "errorType": "ValidationError",
+        "name": "numeric-overflow-to-nonfinite"
+      },
+      {
+        "errorType": "ValidationError",
+        "name": "excessive-nesting"
+      }
+    ],
+    "hostProtocol": {
+      "duplicateObjectKeysRejected": true,
+      "invalidUnicodeSurrogatesRejected": true,
+      "invalidUtf8NormalizedToValidationError": true,
+      "lineDelimited": true,
+      "maximumValidatedNestingDepth": 128,
+      "newlineRequired": true,
+      "numericOverflowToNonFiniteRejected": true,
+      "payloadMustBeObject": true,
+      "requestId": "non-negative JSON-safe integer or non-empty string <=128",
+      "staleRequestIdReuseForbidden": true,
+      "topLevelKeys": [
+        "command",
+        "id",
+        "payload"
+      ]
+    }
+  },
+  "legacy": {
+    "format": {
+      "appVersion": "7.12.6",
+      "format": "borion-account-backup",
+      "version": 5352
+    },
+    "p1Inventory": {
+      "accountMigrationReview": {
+        "canonicalSha256": "c9a51261a0223d91c741fe3baadf116bcaaedf3ac79cc3cf6917b0734075b720",
+        "count": 1,
+        "idsSha256": "21a9f2c1661709e729f281edfac2f695bbba47e213e6ab60edb8e2be58a48aec",
+        "moneyFieldCount": 0,
+        "moneySha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "agenda": {
+        "canonicalSha256": "0d2de3eaa36adc2e8076dcade6352b51c5d9c8b5294801a0630c6a02e594b61a",
+        "count": 1,
+        "idsSha256": "7f263060b4e391f88b3453b345367bcfb96abd45c8cb2ebdfecc836ca8cb584a",
+        "moneyFieldCount": 0,
+        "moneySha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "assinaturaCobrancas": {
+        "canonicalSha256": "33c06320bec25d8fb9e7ffeb3b1451dadd1ddcacb44629da3bcbc5ab72a95771",
+        "count": 1,
+        "idsSha256": "9d9b2e5f8e920af58d282eefde0d5f0c64062b90869a65e6bb731371c37820aa",
+        "moneyFieldCount": 0,
+        "moneySha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "assinaturas": {
+        "canonicalSha256": "b3be92f1fb495612b1891d5d9a5c0067dd276608b14ff0baed9794b240e94edb",
+        "count": 1,
+        "idsSha256": "e6591a29d550eda26860fdd060d93cc9dad437235eecee3c4d4e5e6ccc7af2b4",
+        "moneyFieldCount": 1,
+        "moneySha256": "c99be85bddf0ab9780ca0e8dd1af6f59cdae4c9dba6b5b57b458c34c2104fc5f"
+      },
+      "bens": {
+        "canonicalSha256": "19a2663e54586f2d4fd34fcd97677c1c6018002d10f9d95205f9ab4b82c721a5",
+        "count": 1,
+        "idsSha256": "5246c6f346259a18207cb7983dde8dd10e443a76f5b4554be9e385c91b85ea46",
+        "moneyFieldCount": 1,
+        "moneySha256": "b0136b47384929b58bc5389f3892ff4a1d3bef0ec687812174f5c284191d2dd8"
+      },
+      "boletos": {
+        "canonicalSha256": "13a87ad254c5d1bea0e8be6b49081e4afd7aa7006eb1b5b6d96807b2957e4307",
+        "count": 1,
+        "idsSha256": "a2a4558f72539a13a1d92ba92a7c41e9cf670cc74622e662d2b2365ae363bf37",
+        "moneyFieldCount": 1,
+        "moneySha256": "b72ec53e387503eb11a0276a8ccca879ad4babce17f9945f3379cd8932d8eec8"
+      },
+      "cartoes": {
+        "canonicalSha256": "8f43fabc58ae427f720223b92be90e5a38e4e84388fdb6f5a99cd9b8e42a4643",
+        "count": 1,
+        "idsSha256": "a4e422076ad6833a43f39218c5917648eb7ff4c36d29c6e08e0a7f49a8f60674",
+        "moneyFieldCount": 2,
+        "moneySha256": "5efac4aadd69c92a464e74e5b40234c8cf2e2c0215e6927a9d3c9b5f19e67329"
+      },
+      "cheques.items": {
+        "canonicalSha256": "0d2558b0c62f6c4aeb2b2c0a685b41e6ed833a5bb837c54965819a578ba56a66",
+        "count": 1,
+        "idsSha256": "5c7e1458e66855df04adee11d759d6d1b3454acb466884e55511a39c17b64766",
+        "moneyFieldCount": 1,
+        "moneySha256": "6783aa27c3c2c98cb413d6d420642cbc6656e78d1e511fa948669a0c48145591"
+      },
+      "contas": {
+        "canonicalSha256": "aabfd116f08b5cd96c0b127d0ff0c8c85d6d18f74189367fb454fa6d19b4a94e",
+        "count": 1,
+        "idsSha256": "2c3ca0398863582bdaec1776f0efc49d7634ade9df5e82880e553545aa9fa99a",
+        "moneyFieldCount": 1,
+        "moneySha256": "d39f79f952308d7fa9077c78bfb17b6bf2dd1287e0626d80042d99527a1992e3"
+      },
+      "estornos": {
+        "canonicalSha256": "c9cdee951dbfc30326217cea99392ed75bc5b3aa49bed86ae449f7cce55ca66e",
+        "count": 1,
+        "idsSha256": "90612bd1b7eefa87cee4324218e2a3d1d03b08c9b509e77fda01699e1bb190da",
+        "moneyFieldCount": 1,
+        "moneySha256": "14a2d364bc8b365dcac4c948438bafd7a31cb7dd67d861d99797f68e0802d6dd"
+      },
+      "fixaPagamentos": {
+        "canonicalSha256": "49e58b226b5c5c578c70169d5100233dedb901edd6b424f4f5b8ac3ecef70dfe",
+        "count": 1,
+        "idsSha256": "98c91a007c569151f37d66a65fb77078ae68837f39558e2f93be5362622f6aa5",
+        "moneyFieldCount": 0,
+        "moneySha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "fixas": {
+        "canonicalSha256": "b6810fa3d2d8146d1ecc54ebdf4c11f815233c2dc9a8e0587b079e6c44b7e4fd",
+        "count": 1,
+        "idsSha256": "d249d697b2fec963c9a4873c262c9f308b3d4bf40bafa2aa18ab0a0aa9898a7d",
+        "moneyFieldCount": 1,
+        "moneySha256": "84a24c82ae38ae3245701546a445140f14b9b3af594229e112b9d26200949bbb"
+      },
+      "importBatches": {
+        "canonicalSha256": "afb8e4d116a733a79c1a67f2c0ec37e70a93a52e828306e71890ed5b76286018",
+        "count": 1,
+        "idsSha256": "35160a855e1dca08b97b4b1c10b1a671c61198a5685aad84a1f2844ca517c4f7",
+        "moneyFieldCount": 0,
+        "moneySha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "investimentos.ativos": {
+        "canonicalSha256": "1ba933abea6778fcc407bb33681d8e0f68f3d022c745ef42f69aa4d8c7c16734",
+        "count": 1,
+        "idsSha256": "6fd6ec3f6d559e4a42fd382d489370349bde0f9473b842f08f1b6180ec79b07b",
+        "moneyFieldCount": 1,
+        "moneySha256": "1df2aae81cb011c10f5f90182b692a0fe18e6af3ec8896dbc7f1dc37348b578e"
+      },
+      "investimentos.emCaixa": {
+        "canonicalSha256": "b1bf4a5d42cda60d6c2bff3acdda1bbaa0c36ae070af32f2dfd35afd7c5452d8",
+        "count": 1,
+        "idsSha256": "cb8dcaa86a609c8fccb29e219224edebb5f4b8fb93e6500742cf372e49904122",
+        "moneyFieldCount": 1,
+        "moneySha256": "c82445d28c906bee260a3a3d9fa0844686c888176a3b83190eea0eb08cf4782e"
+      },
+      "liquidez": {
+        "canonicalSha256": "c94b50b1dfa4a146317d1a037ae5df414ba107ecb3eced365174b3dda11277ac",
+        "count": 1,
+        "idsSha256": "9e5a801ad3beb2c05c89dbeea6cff0b36151eabb75f2ec2ede963e83ae528382",
+        "moneyFieldCount": 1,
+        "moneySha256": "1bfc2e8dcf2986493e805383d3a52131e2824bfa4db36ffd27be976bd88efc2b"
+      },
+      "metas": {
+        "canonicalSha256": "8789d167dde5754d7488445eb1bab0bd02d56a3f1ef33d6de24f0e828a2196cd",
+        "count": 1,
+        "idsSha256": "45a86125b25ba7155432fb183cd1bc17f39685fefb62508bd3fd163862c2cc26",
+        "moneyFieldCount": 1,
+        "moneySha256": "ff78ddf84e3ff7a143e270a82c6bbc5bf12822f523f208d97db809f91b5f52b5"
+      },
+      "moedasEstrangeiras.moves": {
+        "canonicalSha256": "b15a9b999463a19bb595744344d994ecff7dfde26e8e171ed3b212ea719b844e",
+        "count": 1,
+        "idsSha256": "47a4ebf8f7eb9f3c19fb94cef6a824a48d17328f9d9b12efc7af72a5bdf1e674",
+        "moneyFieldCount": 1,
+        "moneySha256": "26158b2867d481ec8b579cf016c23faa39370a6fd298a2b0351dfa207352ba8d"
+      },
+      "moedasEstrangeiras.positions": {
+        "canonicalSha256": "95b1df78e2301dae01664c153c1da6992847c3914d30c0b54e9448420d0e274c",
+        "count": 1,
+        "idsSha256": "3ce390eb0e0c6822f365aa62ec959494483c605b8075f1e47d93ff6f617bdd0d",
+        "moneyFieldCount": 1,
+        "moneySha256": "07c92379d30422a707e00848a57ff60d991226e8f29903f694d70c07e782347f"
+      },
+      "moedasEstrangeiras.rateHistory": {
+        "canonicalSha256": "bb7002adf18e7ea80e591d7df1ae90965ebb19a2d25272c2dbcc879175a71772",
+        "count": 1,
+        "idsSha256": "ef0efac4ff7905b67ce2edd5183a29b32be8ae1533de9dce78626a4fbd52d1ae",
+        "moneyFieldCount": 0,
+        "moneySha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "notes.items": {
+        "canonicalSha256": "31259a0b1ef78a36e6de554352b85fdd5fb3d88b067b85129bd6524f07109382",
+        "count": 1,
+        "idsSha256": "fbe8fc27653360787128972cf5d725d3968365e46b0b0c1e23d79e6307b8f326",
+        "moneyFieldCount": 0,
+        "moneySha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "notificacoes": {
+        "canonicalSha256": "ddd71e91aaad57669b2a7e47f895f386d073fd532d0c00a882c1c2797ce10430",
+        "count": 1,
+        "idsSha256": "0d4d557caf3683894fc7213e4fbd9d1d8761a339aa8f70a11a8ce75479d3b4dd",
+        "moneyFieldCount": 0,
+        "moneySha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "refunds": {
+        "canonicalSha256": "d57f1ca7c1a95684c358c12f02d65c9a5537e17d6ab8078db885b4e83cffa4ae",
+        "count": 1,
+        "idsSha256": "cb02fa9874f055557c84619797a480394eba0673a4f9ed2db5273d0d28e89892",
+        "moneyFieldCount": 1,
+        "moneySha256": "4584aaec9b1ee0d32dc43529c6fdb805bc90a76b1515a8a0bf0633c638bfb000"
+      },
+      "reservas.boxes": {
+        "canonicalSha256": "fb79f0e4d5804cd689846c1ea68838eaa280ac1fa0ccb1df81c3530fa5a2f7cc",
+        "count": 1,
+        "idsSha256": "0dca0854023593921db0183eb7fdb4716bd9a75fcab5b0087dae533e3cb92d0d",
+        "moneyFieldCount": 1,
+        "moneySha256": "4397372bbdfb0a394b43f1b48c2dae1adf5c48f13e5f8b34a0bdef048a6e8015"
+      },
+      "reservas.monthlyReports": {
+        "canonicalSha256": "07a2afbb335380e23fb8cba18de31b3704bf3c91425a9434c1a2722bcc0247aa",
+        "count": 1,
+        "idsSha256": "9c8d99efe886da6d978332309ae5e68bc6cda0d83734c5984073a53ae0d52315",
+        "moneyFieldCount": 1,
+        "moneySha256": "a0d12b3a2a83dd914e958d593a8c023f19f41741641ec4c518679a5de426cfad"
+      },
+      "reservas.moves": {
+        "canonicalSha256": "14a558198ecc038a70c34d9c395491593bc1f41fc96f807f8aea0e6c644ded3f",
+        "count": 1,
+        "idsSha256": "9d2b6ffc7024823cc36941f59b0499f46c506f0ba4a6efbd7e1e7555c97d700f",
+        "moneyFieldCount": 1,
+        "moneySha256": "b94fd5ba0d77762cb6ddef2f1ff8a61cb55214ad00b7eb78e97370cd93703f9d"
+      },
+      "tags": {
+        "canonicalSha256": "3dac6a31475c4e0054d6bc944145f4fd205d004be8b9cbf8bd092a3d2f569cc3",
+        "count": 1,
+        "idsSha256": "44d5d5c3f372c7928e3420608b5072ad6c46e33631b4acd88793eba5aa6f9170",
+        "moneyFieldCount": 0,
+        "moneySha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "transacoes": {
+        "canonicalSha256": "3baf1f13920237ba428611e71752b6d920b38064963b54349ffbd2662339cba1",
+        "count": 2,
+        "idsSha256": "e681967d299da5f2a4426d3429737978f1bc3a00365916f57d3bf935f267da6c",
+        "moneyFieldCount": 2,
+        "moneySha256": "884ba447b72e9ca84164ac25b1690b819a55f35bb8f842ca8ab3f03982093ab8"
+      },
+      "transferencias": {
+        "canonicalSha256": "1dbe58d342984fe0c3548a2c562e2c72ce8cac00e10bf79bf31774185fca97e2",
+        "count": 1,
+        "idsSha256": "c5a2cab317267504777eb224c5dd017a73a478c8fef0e43e80142aafd2f5cc7a",
+        "moneyFieldCount": 1,
+        "moneySha256": "c6fbc3954b28f939d2dc4ee9872d9e3707baaeb401bd7835b02c440c95421719"
+      }
+    },
+    "previewCanonicalSha256": "ed66865dbc9e91c194d49270f29faf9b20e291d22e332437d87a323ecded098d",
+    "sourceCanonicalSha256": "7b4c586021a170b7ae064199f77413af0da6d2e9fb70142fddd4a3c0b68f4817"
+  },
+  "moneyToCents": {
+    "invalid": [
+      {
+        "errorType": "ValidationError",
+        "input": true
+      },
+      {
+        "errorType": "ValidationError",
+        "input": "NaN"
+      },
+      {
+        "errorType": "ValidationError",
+        "input": "Infinity"
+      },
+      {
+        "errorType": "ValidationError",
+        "input": "-Infinity"
+      },
+      {
+        "errorType": "ValidationError",
+        "input": "not-a-number"
+      }
+    ],
+    "rounding": [
+      {
+        "expected": 0,
+        "input": "0"
+      },
+      {
+        "expected": 0,
+        "input": "0.0049"
+      },
+      {
+        "expected": 1,
+        "input": "0.005"
+      },
+      {
+        "expected": 101,
+        "input": "1.005"
+      },
+      {
+        "expected": 268,
+        "input": "2.675"
+      },
+      {
+        "expected": 1012,
+        "input": "10.115"
+      },
+      {
+        "expected": 12345,
+        "input": "123.45"
+      },
+      {
+        "expected": -101,
+        "input": "-1.005"
+      },
+      {
+        "expected": -1012,
+        "input": "-10.115"
+      }
+    ],
+    "roundingMode": "decimal-ROUND_HALF_UP-to-2dp"
+  },
+  "optimisticConcurrency": {
+    "currentRevision": 2,
+    "errorType": "ConflictError",
+    "payloadShaAfter": "5800452ca4db4a44a535f36727e92e24e33952dfc8f78159d56c9fb25e6b61a1",
+    "payloadShaBefore": "5800452ca4db4a44a535f36727e92e24e33952dfc8f78159d56c9fb25e6b61a1",
+    "revisionAfterFailure": 2,
+    "staleExpectedRevision": 1
+  },
+  "pathSafety": {
+    "cases": [
+      {
+        "allowed": true,
+        "errorType": null,
+        "expectedAllowed": true,
+        "name": "separate-backup"
+      },
+      {
+        "allowed": false,
+        "errorType": "ValidationError",
+        "expectedAllowed": false,
+        "name": "database-self"
+      },
+      {
+        "allowed": false,
+        "errorType": "ValidationError",
+        "expectedAllowed": false,
+        "name": "database-wal"
+      },
+      {
+        "allowed": false,
+        "errorType": "ValidationError",
+        "expectedAllowed": false,
+        "name": "database-shm"
+      }
+    ]
+  },
+  "prototypeSchemaVersion": 6,
+  "referenceAudit": {
+    "brokenCanonicalSha256": "5c430d43e870a28961828401edca9f4ed17ee8f96a6d6cae72e342dfe11172ba",
+    "brokenIssueCount": 1,
+    "brokenKinds": [
+      "transacao_sem_conta"
+    ],
+    "cleanCanonicalSha256": "e98175f46498e07b5c0a05d1be73b63fa0183a5e13d1696a5ef40f602963fe36",
+    "cleanIssueCount": 0
+  },
+  "sqliteSchema": {
+    "canonicalSha256": "db9c94eff43f9900a22bf0eda858c49618dc823e713a2ed4bef5591c1a8b288e",
+    "indexCount": 12,
+    "objectCount": 30,
+    "objects": [
+      {
+        "name": "idx_agenda_profile_due",
+        "sql": "CREATE INDEX idx_agenda_profile_due ON agenda(profile_id, due_date, paid)",
+        "table": "agenda",
+        "type": "index"
+      },
+      {
+        "name": "idx_compound_operations_profile_time",
+        "sql": "CREATE INDEX idx_compound_operations_profile_time ON compound_operations(profile_id, created_at DESC)",
+        "table": "compound_operations",
+        "type": "index"
+      },
+      {
+        "name": "idx_entities_collection_date",
+        "sql": "CREATE INDEX idx_entities_collection_date ON normalized_entities(profile_id, collection_path, event_date)",
+        "table": "normalized_entities",
+        "type": "index"
+      },
+      {
+        "name": "idx_entities_collection_related",
+        "sql": "CREATE INDEX idx_entities_collection_related ON normalized_entities(profile_id, collection_path, related_id)",
+        "table": "normalized_entities",
+        "type": "index"
+      },
+      {
+        "name": "idx_entity_tombstones_lookup",
+        "sql": "CREATE INDEX idx_entity_tombstones_lookup ON entity_tombstones(profile_id, collection_path, entity_id, deleted_at DESC)",
+        "table": "entity_tombstones",
+        "type": "index"
+      },
+      {
+        "name": "idx_notes_profile_updated",
+        "sql": "CREATE INDEX idx_notes_profile_updated ON notes(profile_id, updated_at DESC)",
+        "table": "notes",
+        "type": "index"
+      },
+      {
+        "name": "idx_profile_tombstones_profile",
+        "sql": "CREATE INDEX idx_profile_tombstones_profile ON profile_tombstones(profile_id, deleted_at DESC)",
+        "table": "profile_tombstones",
+        "type": "index"
+      },
+      {
+        "name": "idx_reference_issues_profile_severity",
+        "sql": "CREATE INDEX idx_reference_issues_profile_severity ON reference_issues(profile_id, severity, kind)",
+        "table": "reference_issues",
+        "type": "index"
+      },
+      {
+        "name": "idx_reserve_moves_profile_box_date",
+        "sql": "CREATE INDEX idx_reserve_moves_profile_box_date ON reserve_moves(profile_id, box_id, move_date)",
+        "table": "reserve_moves",
+        "type": "index"
+      },
+      {
+        "name": "idx_transactions_profile_account_date",
+        "sql": "CREATE INDEX idx_transactions_profile_account_date ON transactions(profile_id, account_id, tx_date)",
+        "table": "transactions",
+        "type": "index"
+      },
+      {
+        "name": "idx_transactions_profile_date",
+        "sql": "CREATE INDEX idx_transactions_profile_date ON transactions(profile_id, tx_date)",
+        "table": "transactions",
+        "type": "index"
+      },
+      {
+        "name": "idx_transactions_profile_kind_date",
+        "sql": "CREATE INDEX idx_transactions_profile_kind_date ON transactions(profile_id, kind, tx_date)",
+        "table": "transactions",
+        "type": "index"
+      },
+      {
+        "name": "accounts",
+        "sql": "CREATE TABLE accounts (\n    profile_id TEXT NOT NULL REFERENCES profiles(id) ON DELETE CASCADE,\n    id TEXT NOT NULL,\n    name TEXT NOT NULL DEFAULT '',\n    bank TEXT NOT NULL DEFAULT '',\n    balance_cents INTEGER NOT NULL DEFAULT 0,\n    raw_json TEXT NOT NULL,\n    PRIMARY KEY(profile_id, id)\n)",
+        "table": "accounts",
+        "type": "table"
+      },
+      {
+        "name": "agenda",
+        "sql": "CREATE TABLE agenda (\n    profile_id TEXT NOT NULL REFERENCES profiles(id) ON DELETE CASCADE,\n    id TEXT NOT NULL,\n    due_date TEXT NOT NULL DEFAULT '',\n    title TEXT NOT NULL DEFAULT '',\n    paid INTEGER NOT NULL DEFAULT 0,\n    raw_json TEXT NOT NULL,\n    PRIMARY KEY(profile_id, id)\n)",
+        "table": "agenda",
+        "type": "table"
+      },
+      {
+        "name": "app_meta",
+        "sql": "CREATE TABLE app_meta (\n    key TEXT PRIMARY KEY,\n    value_json TEXT NOT NULL\n)",
+        "table": "app_meta",
+        "type": "table"
+      },
+      {
+        "name": "cards",
+        "sql": "CREATE TABLE cards (\n    profile_id TEXT NOT NULL REFERENCES profiles(id) ON DELETE CASCADE,\n    id TEXT NOT NULL,\n    name TEXT NOT NULL DEFAULT '',\n    bank TEXT NOT NULL DEFAULT '',\n    limit_cents INTEGER NOT NULL DEFAULT 0,\n    raw_json TEXT NOT NULL,\n    PRIMARY KEY(profile_id, id)\n)",
+        "table": "cards",
+        "type": "table"
+      },
+      {
+        "name": "compound_operations",
+        "sql": "CREATE TABLE compound_operations (\n    operation_id TEXT PRIMARY KEY,\n    profile_id TEXT NOT NULL,\n    kind TEXT NOT NULL,\n    operation_count INTEGER NOT NULL,\n    before_sha256 TEXT NOT NULL,\n    after_sha256 TEXT NOT NULL,\n    created_at INTEGER NOT NULL,\n    raw_json TEXT NOT NULL\n)",
+        "table": "compound_operations",
+        "type": "table"
+      },
+      {
+        "name": "entity_tombstones",
+        "sql": "CREATE TABLE entity_tombstones (\n    tombstone_id TEXT PRIMARY KEY,\n    profile_id TEXT NOT NULL,\n    collection_path TEXT NOT NULL,\n    entity_id TEXT NOT NULL,\n    deleted_at INTEGER NOT NULL,\n    raw_json TEXT NOT NULL,\n    raw_sha256 TEXT NOT NULL\n)",
+        "table": "entity_tombstones",
+        "type": "table"
+      },
+      {
+        "name": "fixed_expenses",
+        "sql": "CREATE TABLE fixed_expenses (\n    profile_id TEXT NOT NULL REFERENCES profiles(id) ON DELETE CASCADE,\n    id TEXT NOT NULL,\n    name TEXT NOT NULL DEFAULT '',\n    category TEXT NOT NULL DEFAULT '',\n    value_cents INTEGER NOT NULL DEFAULT 0,\n    raw_json TEXT NOT NULL,\n    PRIMARY KEY(profile_id, id)\n)",
+        "table": "fixed_expenses",
+        "type": "table"
+      },
+      {
+        "name": "normalized_entities",
+        "sql": "CREATE TABLE normalized_entities (\n    profile_id TEXT NOT NULL REFERENCES profiles(id) ON DELETE CASCADE,\n    collection_path TEXT NOT NULL,\n    id TEXT NOT NULL,\n    event_date TEXT NOT NULL DEFAULT '',\n    related_id TEXT,\n    status TEXT NOT NULL DEFAULT '',\n    value_cents INTEGER,\n    raw_json TEXT NOT NULL,\n    raw_sha256 TEXT NOT NULL,\n    PRIMARY KEY(profile_id, collection_path, id)\n)",
+        "table": "normalized_entities",
+        "type": "table"
+      },
+      {
+        "name": "notes",
+        "sql": "CREATE TABLE notes (\n    profile_id TEXT NOT NULL REFERENCES profiles(id) ON DELETE CASCADE,\n    id TEXT NOT NULL,\n    title TEXT NOT NULL DEFAULT '',\n    updated_at INTEGER NOT NULL DEFAULT 0,\n    raw_json TEXT NOT NULL,\n    PRIMARY KEY(profile_id, id)\n)",
+        "table": "notes",
+        "type": "table"
+      },
+      {
+        "name": "profile_payloads",
+        "sql": "CREATE TABLE profile_payloads (\n    profile_id TEXT PRIMARY KEY REFERENCES profiles(id) ON DELETE CASCADE,\n    raw_json TEXT NOT NULL,\n    sha256 TEXT NOT NULL,\n    updated_at INTEGER NOT NULL,\n    revision INTEGER NOT NULL DEFAULT 0\n)",
+        "table": "profile_payloads",
+        "type": "table"
+      },
+      {
+        "name": "profile_tombstones",
+        "sql": "CREATE TABLE profile_tombstones (\n    tombstone_id TEXT PRIMARY KEY,\n    profile_id TEXT NOT NULL,\n    deleted_at INTEGER NOT NULL,\n    profile_raw_json TEXT NOT NULL,\n    payload_raw_json TEXT NOT NULL,\n    payload_sha256 TEXT NOT NULL,\n    backup_path TEXT NOT NULL,\n    reason TEXT NOT NULL DEFAULT ''\n)",
+        "table": "profile_tombstones",
+        "type": "table"
+      },
+      {
+        "name": "profiles",
+        "sql": "CREATE TABLE profiles (\n    id TEXT PRIMARY KEY,\n    name TEXT NOT NULL DEFAULT '',\n    email TEXT NOT NULL DEFAULT '',\n    cloud INTEGER NOT NULL DEFAULT 0,\n    created_at TEXT,\n    updated_at TEXT,\n    raw_json TEXT NOT NULL\n)",
+        "table": "profiles",
+        "type": "table"
+      },
+      {
+        "name": "reference_issues",
+        "sql": "CREATE TABLE reference_issues (\n    profile_id TEXT NOT NULL REFERENCES profiles(id) ON DELETE CASCADE,\n    issue_key TEXT NOT NULL,\n    severity TEXT NOT NULL,\n    kind TEXT NOT NULL,\n    source_collection TEXT NOT NULL,\n    source_id TEXT NOT NULL DEFAULT '',\n    field_name TEXT NOT NULL DEFAULT '',\n    ref_collection TEXT NOT NULL DEFAULT '',\n    ref_id TEXT NOT NULL DEFAULT '',\n    legacy_rule INTEGER NOT NULL DEFAULT 0,\n    detected_at INTEGER NOT NULL,\n    raw_json TEXT NOT NULL,\n    PRIMARY KEY(profile_id, issue_key)\n)",
+        "table": "reference_issues",
+        "type": "table"
+      },
+      {
+        "name": "reserve_boxes",
+        "sql": "CREATE TABLE reserve_boxes (\n    profile_id TEXT NOT NULL REFERENCES profiles(id) ON DELETE CASCADE,\n    id TEXT NOT NULL,\n    name TEXT NOT NULL DEFAULT '',\n    balance_cents INTEGER NOT NULL DEFAULT 0,\n    raw_json TEXT NOT NULL,\n    PRIMARY KEY(profile_id, id)\n)",
+        "table": "reserve_boxes",
+        "type": "table"
+      },
+      {
+        "name": "reserve_moves",
+        "sql": "CREATE TABLE reserve_moves (\n    profile_id TEXT NOT NULL REFERENCES profiles(id) ON DELETE CASCADE,\n    id TEXT NOT NULL,\n    box_id TEXT,\n    move_date TEXT NOT NULL DEFAULT '',\n    value_cents INTEGER NOT NULL DEFAULT 0,\n    raw_json TEXT NOT NULL,\n    PRIMARY KEY(profile_id, id)\n)",
+        "table": "reserve_moves",
+        "type": "table"
+      },
+      {
+        "name": "schema_migrations",
+        "sql": "CREATE TABLE schema_migrations (\n    version INTEGER PRIMARY KEY,\n    applied_at INTEGER NOT NULL\n)",
+        "table": "schema_migrations",
+        "type": "table"
+      },
+      {
+        "name": "tags",
+        "sql": "CREATE TABLE tags (\n    profile_id TEXT NOT NULL REFERENCES profiles(id) ON DELETE CASCADE,\n    id TEXT NOT NULL,\n    name TEXT NOT NULL DEFAULT '',\n    archived INTEGER NOT NULL DEFAULT 0,\n    raw_json TEXT NOT NULL,\n    PRIMARY KEY(profile_id, id)\n)",
+        "table": "tags",
+        "type": "table"
+      },
+      {
+        "name": "transactions",
+        "sql": "CREATE TABLE transactions (\n    profile_id TEXT NOT NULL REFERENCES profiles(id) ON DELETE CASCADE,\n    id TEXT NOT NULL,\n    kind TEXT NOT NULL DEFAULT '',\n    name TEXT NOT NULL DEFAULT '',\n    tx_date TEXT NOT NULL DEFAULT '',\n    category TEXT NOT NULL DEFAULT '',\n    value_cents INTEGER NOT NULL DEFAULT 0,\n    account_id TEXT,\n    payment_method TEXT,\n    raw_json TEXT NOT NULL,\n    PRIMARY KEY(profile_id, id)\n)",
+        "table": "transactions",
+        "type": "table"
+      }
+    ],
+    "tableCount": 18
+  },
+  "surface": {
+    "entityCommandCount": 33,
+    "entityCommands": [
+      "desktop_account_create",
+      "desktop_account_update",
+      "desktop_account_delete",
+      "desktop_boleto_create",
+      "desktop_boleto_update",
+      "desktop_boleto_delete",
+      "desktop_card_create",
+      "desktop_card_update",
+      "desktop_card_delete",
+      "desktop_check_create",
+      "desktop_check_update",
+      "desktop_check_delete",
+      "desktop_fixed_expense_create",
+      "desktop_fixed_expense_update",
+      "desktop_fixed_expense_delete",
+      "desktop_goal_create",
+      "desktop_goal_update",
+      "desktop_goal_delete",
+      "desktop_reserve_box_create",
+      "desktop_reserve_box_update",
+      "desktop_reserve_box_delete",
+      "desktop_reserve_move_create",
+      "desktop_reserve_move_update",
+      "desktop_reserve_move_delete",
+      "desktop_subscription_create",
+      "desktop_subscription_update",
+      "desktop_subscription_delete",
+      "desktop_transaction_create",
+      "desktop_transaction_update",
+      "desktop_transaction_delete",
+      "desktop_transfer_create",
+      "desktop_transfer_update",
+      "desktop_transfer_delete"
+    ],
+    "entityFamilies": {
+      "account": "contas",
+      "boleto": "boletos",
+      "card": "cartoes",
+      "check": "cheques.items",
+      "fixed_expense": "fixas",
+      "goal": "metas",
+      "reserve_box": "reservas.boxes",
+      "reserve_move": "reservas.moves",
+      "subscription": "assinaturas",
+      "transaction": "transacoes",
+      "transfer": "transferencias"
+    },
+    "entityFamilyCount": 11,
+    "fixedCommandCount": 13,
+    "fixedCommands": [
+      "desktop_load_account",
+      "desktop_health_check",
+      "desktop_audit_references",
+      "desktop_save_profile",
+      "desktop_save_profiles",
+      "desktop_save_config",
+      "desktop_create_profile",
+      "desktop_delete_profile",
+      "desktop_list_deleted_profiles",
+      "desktop_restore_deleted_profile",
+      "desktop_apply_compound",
+      "desktop_list_compound_operations",
+      "desktop_create_backup"
+    ],
+    "syncableCollectionCount": 29,
+    "syncableCollectionPaths": [
+      "transacoes",
+      "tags",
+      "refunds",
+      "fixas",
+      "fixaPagamentos",
+      "estornos",
+      "liquidez",
+      "bens",
+      "contas",
+      "cartoes",
+      "boletos",
+      "transferencias",
+      "agenda",
+      "metas",
+      "notificacoes",
+      "assinaturas",
+      "assinaturaCobrancas",
+      "importBatches",
+      "accountMigrationReview",
+      "investimentos.emCaixa",
+      "investimentos.ativos",
+      "moedasEstrangeiras.positions",
+      "moedasEstrangeiras.moves",
+      "moedasEstrangeiras.rateHistory",
+      "reservas.boxes",
+      "reservas.moves",
+      "reservas.monthlyReports",
+      "cheques.items",
+      "notes.items"
+    ],
+    "webviewFilesystemPathAuthority": false
+  },
+  "walChecksum": {
+    "vectorCount": 5,
+    "vectors": [
+      {
+        "byteOrder": "little",
+        "expected": [
+          0,
+          0
+        ],
+        "hex": "0000000000000000",
+        "name": "zeros-le",
+        "seed": [
+          0,
+          0
+        ]
+      },
+      {
+        "byteOrder": "little",
+        "expected": [
+          1,
+          3
+        ],
+        "hex": "0100000002000000",
+        "name": "small-le",
+        "seed": [
+          0,
+          0
+        ]
+      },
+      {
+        "byteOrder": "big",
+        "expected": [
+          1,
+          3
+        ],
+        "hex": "0000000100000002",
+        "name": "small-be",
+        "seed": [
+          0,
+          0
+        ]
+      },
+      {
+        "byteOrder": "little",
+        "expected": [
+          347758577,
+          4211346670
+        ],
+        "hex": "78563412f0debc9a1122334455667788",
+        "name": "seeded-le",
+        "seed": [
+          270544960,
+          1348497536
+        ]
+      },
+      {
+        "byteOrder": "big",
+        "expected": [
+          3510479364,
+          2386753416
+        ],
+        "hex": "123456789abcdef00102030405060708",
+        "name": "seeded-be",
+        "seed": [
+          16909060,
+          84281096
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "dependencies": [
+    {
+      "name": "rarfile",
+      "version": "4.5",
+      "filename": "rarfile-4.5-py3-none-any.whl",
+      "sha256": "c74341f4b9a3a3ebb35ef396d59daf059eb028f34995a7162950a41d97b84de9",
+      "license": "ISC",
+      "licenseFile": "rarfile-LICENSE.txt",
+      "purpose": "Local checkpoint tests for real RAR4/RAR5 Store fixtures"
+    }
+  ]
+}

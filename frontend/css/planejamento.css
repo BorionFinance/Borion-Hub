@@ -1,0 +1,117 @@
+/* Borion Finance — Aba Planejamento (V7.11.0)
+   Estética idêntica ao restante do app: vidro escuro, borda discreta, dourado como destaque.
+   Reaproveita ao máximo classes já existentes (panel-box, tabs, field, money-input, grid2,
+   segmented-toggle, table, info-box) — aqui só ficam as classes exclusivas desta aba. */
+
+.pj-page{display:flex;flex-direction:column;gap:16px;}
+.pj-tool-tabs{flex-wrap:wrap;width:100%;box-sizing:border-box;}
+.pj-tool-tabs .tab-btn{white-space:nowrap;}
+
+.pj-intro{padding-bottom:16px;}
+.pj-intro .desc{margin:2px 0 0;max-width:78ch;}
+
+.pj-mode-toggle{flex-wrap:wrap;}
+.pj-mode-toggle .seg-btn{min-width:150px;}
+
+.pj-grid{align-items:start;}
+
+.pj-prazo-row{display:flex;align-items:center;gap:8px;}
+.pj-prazo-row input[type=number],.pj-prazo-row input[type=text]{
+  width:100%;background:var(--panel-2);border:1px solid var(--border);border-radius:10px;
+  color:var(--text);padding:11px 12px;font-size:13.5px;
+}
+.pj-prazo-row span{font-size:12px;color:var(--muted);white-space:nowrap;}
+
+/* Campos de contagem (anos/meses/parcelas) do Planejamento: sem as setinhas de cima/baixo do
+   number nativo — é campo pra digitar o valor, não pra clicar. */
+.pj-page input[type=number]::-webkit-inner-spin-button,
+.pj-page input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0;}
+.pj-page input[type=number]{-moz-appearance:textfield;}
+
+/* ---------- tira de taxas oficiais (Selic/CDI/Poupança/IPCA) ---------- */
+.pj-rates-strip{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  padding:12px 14px;border-radius:14px;background:rgba(12,19,26,.6);border:1px solid rgba(255,255,255,.06);
+  margin-bottom:14px;
+}
+.pj-rates-chips{display:flex;gap:8px;flex-wrap:wrap;}
+.pj-rate-chip{
+  display:flex;flex-direction:column;align-items:flex-start;gap:1px;
+  padding:7px 12px;border-radius:11px;background:rgba(255,255,255,.03);
+  border:1px solid rgba(255,255,255,.07);cursor:pointer;transition:border-color .18s ease,background-color .18s ease,transform .16s ease;
+}
+.pj-rate-chip:hover{border-color:rgba(201,164,92,.45);background:rgba(201,164,92,.07);transform:translateY(-1px);}
+.pj-rate-chip b{font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted-2);font-weight:750;}
+.pj-rate-chip span{font-size:14px;font-weight:750;color:var(--text);font-variant-numeric:tabular-nums;}
+.pj-rate-chip small{font-size:10px;color:var(--muted-2);}
+.pj-rate-tag-manual small{color:var(--gold-bright);}
+.pj-rate-tag-referência small{color:var(--red);}
+
+/* ---------- seletor de índice (comparador multi-índice do Simulador de Metas) ---------- */
+.pj-index-list{display:flex;flex-direction:column;gap:6px;}
+.pj-index-row{
+  display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding:10px 12px;border-radius:12px;
+  background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.06);cursor:pointer;
+  transition:border-color .18s ease,background-color .18s ease;font-size:12.5px;
+}
+.pj-index-row:hover{border-color:rgba(255,255,255,.14);}
+.pj-index-row input[type=checkbox]{accent-color:var(--pj-color,var(--gold));width:16px;height:16px;flex:0 0 auto;}
+.pj-index-dot{width:8px;height:8px;border-radius:50%;background:var(--pj-color,var(--gold));flex:0 0 auto;}
+.pj-index-name{font-weight:650;color:var(--text);flex:1 1 auto;min-width:100px;}
+.pj-index-extra{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--muted);white-space:nowrap;}
+.pj-index-rate{font-weight:700;color:var(--gold-bright);font-variant-numeric:tabular-nums;white-space:nowrap;margin-left:auto;}
+.pj-mini-input{
+  width:56px;background:var(--panel-2);border:1px solid var(--border);border-radius:8px;
+  color:var(--text);padding:5px 6px;font-size:12px;text-align:center;
+}
+
+/* ---------- tiles de resumo (reutilizados em todas as ferramentas) ----------
+   São o resultado que a pessoa veio buscar — por isso o valor tem que se destacar de cara,
+   com a cor de destaque do Borion (dourado) em vez de ficar no mesmo tom "morto" do resto. */
+.pj-stat-row{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0;}
+.pj-stat{
+  flex:1 1 190px;background:linear-gradient(180deg,rgba(201,164,92,.08),rgba(12,19,26,.75));
+  border:1px solid rgba(201,164,92,.22);border-left:3px solid var(--gold);
+  border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:4px;
+}
+.pj-stat span{font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted-2);font-weight:700;}
+.pj-stat b{
+  font-size:22px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.01em;
+  background:linear-gradient(180deg,var(--gold-bright),var(--gold));-webkit-background-clip:text;
+  background-clip:text;-webkit-text-fill-color:transparent;color:var(--gold-bright);
+  text-shadow:0 0 18px rgba(201,164,92,.25);
+}
+.pj-stat small{font-size:11px;color:var(--muted);}
+
+/* Comparativo entre índices: os valores também precisam de destaque, não só o rendimento (que
+   já era verde). Valor final e Total investido ganham o mesmo dourado dos cartões acima. */
+.pj-page .cs-cell-value{color:var(--gold-bright);font-weight:650;}
+.pj-page .val-pos{color:var(--green);}
+.pj-page .val-neg{color:var(--text);}
+
+.pj-legend-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;vertical-align:1px;}
+.pj-extra-col{color:var(--muted);font-size:12px;white-space:nowrap;}
+
+/* ---------- cards de gráfico ---------- */
+.pj-chart-card{min-width:0;}
+.pj-chart-card .panel-title{margin-bottom:2px;}
+
+/* ---------- medidor (gauge) da Reserva de Emergência ---------- */
+.pj-gauge-track{
+  height:14px;border-radius:999px;background:rgba(255,255,255,.06);overflow:hidden;
+  border:1px solid rgba(255,255,255,.07);margin:10px 0 6px;
+}
+.pj-gauge-fill{
+  height:100%;border-radius:999px;background:linear-gradient(90deg,var(--gold-bright),var(--gold));
+  box-shadow:0 0 14px rgba(201,164,92,.35);transition:width .4s cubic-bezier(.2,.9,.3,1.1);
+}
+.pj-gauge-labels{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);}
+
+/* ---------- celular: colunas empilham, tabelas mantêm rolagem horizontal ---------- */
+@media (max-width:900px){
+  .pj-stat{flex:1 1 100%;}
+  .pj-rates-strip{flex-direction:column;align-items:stretch;}
+  .pj-mode-toggle{flex-direction:column;}
+  .pj-mode-toggle .seg-btn{min-width:0;}
+  .pj-index-row{font-size:12px;}
+}

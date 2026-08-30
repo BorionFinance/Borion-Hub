@@ -1,0 +1,12 @@
+import fs from 'node:fs';import vm from 'node:vm';import assert from 'node:assert/strict';
+const runtime=new URL('../frontend/js/desktop/00-desktop-runtime.js',import.meta.url);
+const sandbox={console,structuredClone,TextEncoder,TextDecoder,Uint8Array,ArrayBuffer,localStorage:{m:new Map(),getItem(k){return this.m.get(k)||null},setItem(k,v){this.m.set(k,String(v));}},window:null};sandbox.window=sandbox;
+vm.createContext(sandbox);vm.runInContext(fs.readFileSync(runtime,'utf8'),sandbox);const invoke=(c,p={})=>sandbox.BorionDesktopBridge.invoke(c,p);
+await invoke('desktop_create_profile',{profile:{id:'p1',name:'One'}});await invoke('desktop_create_profile',{profile:{id:'p2',name:'Two'}});
+await invoke('desktop_save_profiles',{profiles:[{id:'p1',name:'Renamed'}]});let snap=await invoke('desktop_load_account');
+assert.equal(snap.profiles.length,2,'mock save_profiles must preserve omitted durable profiles');assert.equal(snap.profiles.find(p=>p.id==='p1').name,'Renamed');assert.deepEqual(Array.from(snap.config.profileOrder),['p1']);
+const rev=snap.__desktopMeta.profileRevisions.p1;await invoke('desktop_delete_profile',{profileId:'p1',expectedRevision:rev});let d=await invoke('desktop_list_deleted_profiles',{});const tid=d.items[0].tombstoneId;
+const first=await invoke('desktop_restore_deleted_profile',{tombstoneId:tid});assert.equal(first.tombstoneConsumed,true);d=await invoke('desktop_list_deleted_profiles',{});assert.equal(d.items.some(x=>x.tombstoneId===tid),false,'restored tombstone must be consumed in mock too');
+const retry=await invoke('desktop_restore_deleted_profile',{tombstoneId:tid});assert.equal(retry.reconciled,true,'mock lost-response restore retry must use durable receipt');
+snap=await invoke('desktop_load_account');const rev2=snap.__desktopMeta.profileRevisions.p1;await invoke('desktop_delete_profile',{profileId:'p1',expectedRevision:rev2});d=await invoke('desktop_list_deleted_profiles',{});assert.equal(d.items.filter(x=>x.profileId==='p1').length,1,'old consumed tombstone must not reappear after re-delete');
+console.log('OK — Desktop mock mirrors native profile omission, tombstone consumption and restore retry semantics.');

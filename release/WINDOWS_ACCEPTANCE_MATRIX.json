@@ -1,0 +1,27 @@
+{
+  "matrixVersion": 1,
+  "platform": "Windows Desktop final acceptance",
+  "policy": "No item may move to passed without machine/runtime evidence from the actual signed Windows build.",
+  "tests": [
+    {"id":"WIN-01","name":"Clean install on supported Windows x64","status":"pending","evidenceRequired":"installer log + app version + first-launch screenshot/log"},
+    {"id":"WIN-02","name":"First launch with no network","status":"pending","evidenceRequired":"offline boot log proving local assets only"},
+    {"id":"WIN-03","name":"Normal reopen with no network","status":"pending","evidenceRequired":"second offline boot + persisted profile hash"},
+    {"id":"WIN-04","name":"Import existing Borion legacy backup","status":"pending","evidenceRequired":"privacy-safe BEFORE==AFTER report"},
+    {"id":"WIN-05","name":"Upgrade from previous Desktop build preserves database","status":"pending","evidenceRequired":"pre/post authority hashes + schema version"},
+    {"id":"WIN-06","name":"Signed updater successful path","status":"pending","evidenceRequired":"signature verification + before/after build ids"},
+    {"id":"WIN-07","name":"Updater download interrupted","status":"pending","evidenceRequired":"old build remains runnable + DB unchanged hash"},
+    {"id":"WIN-08","name":"Updater install interrupted and rollback","status":"pending","evidenceRequired":"rollback log + old build launch + DB unchanged hash"},
+    {"id":"WIN-09","name":"Newer database schema opened by older build is blocked","status":"pending","evidenceRequired":"fail-closed error + untouched DB hash"},
+    {"id":"WIN-10","name":"Uninstall/reinstall user-data policy","status":"pending","evidenceRequired":"documented choice + data persistence/removal proof"},
+    {"id":"WIN-11","name":"Install path with spaces and Unicode","status":"pending","evidenceRequired":"launch/update/backup logs from Unicode path"},
+    {"id":"WIN-12","name":"Authenticode signature and SmartScreen reputation check","status":"pending","evidenceRequired":"signtool/PowerShell signature output + SmartScreen observation"},
+    {"id":"WIN-13","name":"Disk full during entity save","status":"pending","evidenceRequired":"operation fails + authority hash/revision unchanged"},
+    {"id":"WIN-14","name":"Disk full during .borion backup","status":"pending","evidenceRequired":"existing backup preserved + temp cleaned"},
+    {"id":"WIN-15","name":"Process kill during SQLite mutation","status":"pending","evidenceRequired":"reopen integrity + no partial mutation"},
+    {"id":"WIN-16","name":"Power loss/process kill during backup creation","status":"pending","evidenceRequired":"previous backup preserved + invalid temp ignored"},
+    {"id":"WIN-17","name":"Corrupt WAL frame/header on startup","status":"pending","evidenceRequired":"startup blocks fail-closed + WAL preserved"},
+    {"id":"WIN-18","name":"Corrupt/tampered .borion restore","status":"pending","evidenceRequired":"restore blocked + current DB unchanged"},
+    {"id":"WIN-19","name":"Compressed RAR/RAR5 legacy import on packaged build","status":"pending","evidenceRequired":"real compressed fixtures + hashes + backend/license evidence"},
+    {"id":"WIN-20","name":"50k-transaction cold/warm boot benchmark on release hardware","status":"pending","evidenceRequired":"machine specs + 5-run timings + health result"}
+  ]
+}

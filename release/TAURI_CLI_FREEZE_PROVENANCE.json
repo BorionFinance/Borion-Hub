@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-08-28",
+  "repository": "tauri-apps/tauri",
+  "releaseTag": "tauri-cli-v2.11.4",
+  "releaseName": "tauri-cli v2.11.4",
+  "releaseId": 345950097,
+  "publishedAt": "2026-06-28T17:02:17Z",
+  "releaseUrl": "https://github.com/tauri-apps/tauri/releases/tag/tauri-cli-v2.11.4",
+  "windowsAsset": {
+    "name": "cargo-tauri-x86_64-pc-windows-msvc.zip",
+    "size": 7399306,
+    "sha256": "0743e30a661a35d63339b24cf63828f97ba5389a1d7f13b368a542794dd0a3f3",
+    "downloadUrl": "https://github.com/tauri-apps/tauri/releases/download/tauri-cli-v2.11.4/cargo-tauri-x86_64-pc-windows-msvc.zip"
+  },
+  "notInferredFromRuntime": true,
+  "reviewNote": "Exact cargo-tauri CLI freeze independently reviewed from the official Tauri GitHub release. tauri-cli-v2.11.5 release tag was checked and did not exist at review time."
+}
